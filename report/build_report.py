@@ -566,11 +566,11 @@ para("The UCI Gas Sensor Array Drift Dataset [5] contains 13,910 measurements fr
      "recorded in 10 chronological batches over about 36 months. Each measurement has 128 features, 8 per "
      "sensor [4]: the steady-state resistance change, its normalised value and six exponential-moving-average "
      "features of the rising and decaying response. Table 2.1 shows the samples per batch and gas.")
-COUNTS = [("1", "1-2", 90, 98, 83, 30, 70, 74, 445), ("2", "3-10", 164, 334, 100, 109, 532, 5, "1,244"),
+COUNTS = [("1", "1-2", 90, 98, 83, 30, 70, 74, 445), ("2", "3-4, 8-10", 164, 334, 100, 109, 532, 5, "1,244"),
           ("3", "11-13", 365, 490, 216, 240, 275, 0, "1,586"), ("4", "14-15", 64, 43, 12, 30, 12, 0, 161),
           ("5", "16", 28, 40, 20, 46, 63, 0, 197), ("6", "17-20", 514, 574, 110, 29, 606, 467, "2,300"),
           ("7", "21", 649, 662, 360, 744, 630, 568, "3,613"), ("8", "22-23", 30, 30, 40, 33, 143, 18, 294),
-          ("9", "24-30", 61, 55, 100, 75, 78, 101, 470), ("10", "36", 600, 600, 600, 600, 600, 600, "3,600")]
+          ("9", "24, 30", 61, 55, 100, 75, 78, 101, 470), ("10", "36", 600, 600, 600, 600, 600, 600, "3,600")]
 table(2, "Samples per batch and gas (UCI Gas Sensor Array Drift Dataset)",
       ["Batch", "Months", "Ethanol", "Ethylene", "Ammonia", "Acetald.", "Acetone", "Toluene", "Total"],
       [list(map(str, r)) for r in COUNTS], [0.5, 0.65, 0.7, 0.75, 0.75, 0.75, 0.7, 0.7, 0.7], size=10)

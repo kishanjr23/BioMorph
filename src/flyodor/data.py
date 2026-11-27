@@ -14,6 +14,12 @@ from . import config as C
 
 
 def _parse_line(line: str) -> tuple[int, float, np.ndarray]:
+    """Parse one libsvm-style line strictly.
+
+    Every feature index 1..N_FEATURES must appear exactly once and the label must be a
+    known gas. (A permissive parser would silently write index 0 into the LAST feature via
+    x[-1], let a duplicate index overwrite, or leave a missing feature as NaN.)
+    """
     parts = line.split()
     head = parts[0]
     if ";" in head:
@@ -21,10 +27,19 @@ def _parse_line(line: str) -> tuple[int, float, np.ndarray]:
         label, conc = int(label_s), float(conc_s)
     else:
         label, conc = int(head), np.nan
+    if label not in C.GAS_NAMES:
+        raise ValueError(f"unknown gas label {label}")
+    if len(parts) - 1 != C.N_FEATURES:
+        raise ValueError(f"expected {C.N_FEATURES} features, found {len(parts) - 1}")
     x = np.full(C.N_FEATURES, np.nan)
     for tok in parts[1:]:
-        idx, val = tok.split(":")
-        x[int(idx) - 1] = float(val)
+        idx_s, val_s = tok.split(":")
+        idx = int(idx_s)
+        if not 1 <= idx <= C.N_FEATURES:
+            raise ValueError(f"feature index {idx} outside 1..{C.N_FEATURES}")
+        if not np.isnan(x[idx - 1]):
+            raise ValueError(f"duplicate feature index {idx}")
+        x[idx - 1] = float(val_s)
     return label, conc, x
 
 
@@ -36,9 +51,12 @@ def load_batch(batch: int) -> pd.DataFrame:
         )
     labels, concs, rows = [], [], []
     with path.open() as fh:
-        for line in fh:
+        for lineno, line in enumerate(fh, start=1):
             if line.strip():
-                label, conc, x = _parse_line(line)
+                try:
+                    label, conc, x = _parse_line(line)
+                except ValueError as e:
+                    raise ValueError(f"{path.name} line {lineno}: {e}") from None
                 labels.append(label)
                 concs.append(conc)
                 rows.append(x)

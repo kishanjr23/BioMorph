@@ -38,10 +38,12 @@ FEATURE_NAMES = [
     f"S{s:02d}_{kind}" for s in range(1, N_SENSORS + 1) for kind in FEATURE_KINDS
 ]
 
-# Approximate collection months per batch, as listed in the UCI dataset description.
+# Collection months per batch, as listed on the UCI dataset page (DOI 10.24432/C5RP6W).
+# Batches 2 and 9 are NOT contiguous: batch 2 = months 3, 4, 8, 9, 10; batch 9 = months 24 and 30.
+# Display labels only; no computation uses them.
 BATCH_MONTHS = {
-    1: "1-2", 2: "3-10", 3: "11-13", 4: "14-15", 5: "16",
-    6: "17-20", 7: "21", 8: "22-23", 9: "24-30", 10: "36",
+    1: "1-2", 2: "3-4, 8-10", 3: "11-13", 4: "14-15", 5: "16",
+    6: "17-20", 7: "21", 8: "22-23", 9: "24, 30", 10: "36",
 }
 
 # ---- Experimental protocol ----
