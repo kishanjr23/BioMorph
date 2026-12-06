@@ -1,0 +1,47 @@
+{
+ "split": "dev",
+ "batches": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "gases": [
+  4
+ ],
+ "seeds": 1,
+ "detectors": [
+  "Mahalanobis",
+  "kNN (Euclidean)",
+  "kNN (cosine)",
+  "One-Class SVM",
+  "Isolation Forest",
+  "Fly binary (A0)",
+  "Fly graded (A1)",
+  "KC-NN",
+  "Random (sanity)",
+  "aMahalanobis [gated]",
+  "aMahalanobis [naive]",
+  "akNN-E [gated]",
+  "akNN-E [naive]",
+  "akNN-cos [gated]",
+  "akNN-cos [naive]",
+  "aOCSVM [gated]",
+  "aOCSVM [naive]",
+  "aKC-NN [gated]",
+  "aKC-NN [naive]",
+  "Fly A2 naive, no recovery",
+  "Fly A3 naive + recovery",
+  "Fly A4 gated + recovery",
+  "Fly A5 gated + recovery + trusted"
+ ],
+ "config_hash": "73ef6df59459ac5c",
+ "config_status": "provisional",
+ "git_commit": "3ce9ca43505cb5085d38f7f75c44529c365bfce8",
+ "python": "3.12.0",
+ "numpy": "2.5.5",
+ "pandas": "3.1.1",
+ "sklearn": "1.9.1",
+ "started_tag": "smoke-acetaldehyde-seed0",
+ "finished": "2026-11-28 10:56:47"
+}

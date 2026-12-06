@@ -1,0 +1,5 @@
+﻿tuned Ethanol       M1={'delta': 0.5} M2={'delta': 0.0, 'eps': 0.0001}
+tuned Ethylene      M1={'delta': 0.5} M2={'delta': 0.0, 'eps': 0.0001}
+tuned Ammonia       M1={'delta': 0.5} M2={'delta': 0.0, 'eps': 0.0001}
+tuned Acetaldehyde  M1={'delta': 0.5} M2={'delta': 0.0, 'eps': 0.0001}
+tuned Acetone       M1={'delta': 0.5} M2={'delta': 0.5, 'eps': 0.0001}

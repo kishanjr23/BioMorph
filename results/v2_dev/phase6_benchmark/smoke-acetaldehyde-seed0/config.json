@@ -1,0 +1,147 @@
+{
+ "status": "provisional",
+ "source": "Batch-1-only tuning (v1 tuning.json, v2 tuning_v2.json M1)",
+ "shared": {
+  "buffer": 500,
+  "maha_lambda": 0.2,
+  "fly_online": {
+   "delta_a": 0.8,
+   "eps_a": 0.01,
+   "n_cap": 5,
+   "buffer_size": 500
+  },
+  "policy": {
+   "q_decision": 0.95,
+   "q_accept": 0.8,
+   "q_trust": 0.5,
+   "recalibrate": true
+  }
+ },
+ "gases": {
+  "Ethanol": {
+   "encoder": {
+    "n_kc": 2000,
+    "active_frac": 0.1,
+    "conn": 7
+   },
+   "knn_euclidean": {
+    "k": 1
+   },
+   "knn_cosine": {
+    "k": 1
+   },
+   "ocsvm": {
+    "nu": 0.05,
+    "gamma_mult": 10.0
+   },
+   "iforest": {
+    "max_features": 1.0
+   },
+   "fly": {
+    "delta": 0.5,
+    "eps": 0.0,
+    "w_min": 0.0
+   }
+  },
+  "Ethylene": {
+   "encoder": {
+    "n_kc": 2000,
+    "active_frac": 0.02,
+    "conn": 7
+   },
+   "knn_euclidean": {
+    "k": 1
+   },
+   "knn_cosine": {
+    "k": 1
+   },
+   "ocsvm": {
+    "nu": 0.01,
+    "gamma_mult": 10.0
+   },
+   "iforest": {
+    "max_features": 1.0
+   },
+   "fly": {
+    "delta": 0.5,
+    "eps": 0.0,
+    "w_min": 0.0
+   }
+  },
+  "Ammonia": {
+   "encoder": {
+    "n_kc": 2000,
+    "active_frac": 0.1,
+    "conn": 12
+   },
+   "knn_euclidean": {
+    "k": 1
+   },
+   "knn_cosine": {
+    "k": 1
+   },
+   "ocsvm": {
+    "nu": 0.01,
+    "gamma_mult": 10.0
+   },
+   "iforest": {
+    "max_features": 1.0
+   },
+   "fly": {
+    "delta": 0.5,
+    "eps": 0.0,
+    "w_min": 0.0
+   }
+  },
+  "Acetaldehyde": {
+   "encoder": {
+    "n_kc": 2000,
+    "active_frac": 0.05,
+    "conn": 7
+   },
+   "knn_euclidean": {
+    "k": 1
+   },
+   "knn_cosine": {
+    "k": 1
+   },
+   "ocsvm": {
+    "nu": 0.01,
+    "gamma_mult": 10.0
+   },
+   "iforest": {
+    "max_features": 0.5
+   },
+   "fly": {
+    "delta": 0.5,
+    "eps": 0.0,
+    "w_min": 0.0
+   }
+  },
+  "Acetone": {
+   "encoder": {
+    "n_kc": 2000,
+    "active_frac": 0.05,
+    "conn": 7
+   },
+   "knn_euclidean": {
+    "k": 1
+   },
+   "knn_cosine": {
+    "k": 1
+   },
+   "ocsvm": {
+    "nu": 0.1,
+    "gamma_mult": 10.0
+   },
+   "iforest": {
+    "max_features": 0.5
+   },
+   "fly": {
+    "delta": 0.5,
+    "eps": 0.0,
+    "w_min": 0.0
+   }
+  }
+ }
+}
