@@ -91,7 +91,8 @@ def real_dev():
             for name in NAMES:
                 factory = (lambda s, name=name: FlyDetectorV2(
                     lambda sd: make_variant_memory(name, delta=delta, seed=sd), seed=s, **enc))
-                r = run_batch_causal(SHORT[name], factory, df, X, split, VARIANTS[name][1], batches=DEV_BATCHES)
+                r = run_batch_causal(SHORT[name], factory, df, X, split, VARIANTS[name][1],
+                                     batches=DEV_BATCHES, preserve_input_order=True)
                 novel = (df["gas_id"].to_numpy()[r.samples["row"]] == g).astype(int)   # after the run
                 ev = evaluate_adaptation(r, novel).assign(variant=SHORT[name], heldout_gas=g, seed=seed)
                 metrics.append(ev)

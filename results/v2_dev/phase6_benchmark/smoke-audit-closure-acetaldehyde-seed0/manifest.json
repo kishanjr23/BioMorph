@@ -1,0 +1,72 @@
+{
+ "split": "dev",
+ "batches": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "gases": [
+  4
+ ],
+ "seeds": 1,
+ "detectors": [
+  "Mahalanobis",
+  "kNN (Euclidean)",
+  "kNN (cosine)",
+  "One-Class SVM",
+  "Isolation Forest",
+  "Fly binary (A0)",
+  "Fly graded (A1)",
+  "KC-NN",
+  "Random (sanity)",
+  "aMahalanobis [gated]",
+  "aMahalanobis [naive]",
+  "akNN-E [gated]",
+  "akNN-E [naive]",
+  "akNN-cos [gated]",
+  "akNN-cos [naive]",
+  "aOCSVM [gated]",
+  "aOCSVM [naive]",
+  "aKC-NN [gated]",
+  "aKC-NN [naive]",
+  "Fly A2 naive, no recovery",
+  "Fly A3 naive + recovery",
+  "Fly A4 gated + recovery",
+  "Fly A5 gated + recovery + trusted buffer"
+ ],
+ "config_hash": "73ef6df59459ac5c",
+ "config_status": "provisional",
+ "seed_list": [
+  0
+ ],
+ "argv": [
+  "scripts/run_benchmark_v2.py",
+  "--split",
+  "dev",
+  "--gases",
+  "4",
+  "--seeds",
+  "1",
+  "--tag",
+  "smoke-audit-closure-acetaldehyde-seed0"
+ ],
+ "adaptive_batch_order": "seeded_feature_permutation",
+ "git_commit": "6ab535d648d42cd2f7decbf3bc30eacae6979b38",
+ "uncommitted_code": [
+  "scripts/phase5_diagnostics.py",
+  "scripts/run_benchmark_v2.py",
+  "src/flyodor/adaptive_runner.py",
+  "src/flyodor/baselines_v2.py",
+  "src/flyodor/kcnn.py",
+  "tests/test_benchmark_framework.py"
+ ],
+ "code_sha256": "4cce791cffb37912c7075dc7ce169b8145090bd8217e248a1cdf6886c266ea7e",
+ "data_sha256": "de59f363bf611197e2c2aa98b0db52612d26961b1e23e16217c6facc275d5277",
+ "python": "3.14.0",
+ "numpy": "2.4.1",
+ "pandas": "3.0.0",
+ "sklearn": "1.8.0",
+ "started_tag": "smoke-audit-closure-acetaldehyde-seed0",
+ "finished": "2026-12-07 23:35:38"
+}

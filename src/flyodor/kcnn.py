@@ -39,6 +39,8 @@ class AdaptiveKCNearestNeighbour(KCNearestNeighbour):
     def __init__(self, max_added: int = 500, **kw):
         super().__init__(**kw)
         self.max_added = int(max_added)
+        if self.max_added < 0:
+            raise ValueError("max_added must be non-negative")
 
     def fit(self, X, y=None):
         super().fit(X)
@@ -47,8 +49,7 @@ class AdaptiveKCNearestNeighbour(KCNearestNeighbour):
 
     def update(self, X, accepted):
         accepted = np.asarray(accepted, bool)
-        if not accepted.any():
+        if self.max_added == 0 or not accepted.any():
             return
-        self.added_ = np.vstack([self.added_, self.det.codes(np.asarray(X)[accepted])])[-self.max_added:] \
-            if self.max_added > 0 else self.added_
+        self.added_ = np.vstack([self.added_, self.det.codes(np.asarray(X)[accepted])])[-self.max_added:]
         self.det.stored_ = np.vstack([self.base_, self.added_])

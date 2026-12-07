@@ -4,6 +4,30 @@ Newest first. Each entry records what was done, what was found, and what was dec
 
 ---
 
+## 2026-12-07 · Phase 6 audit closed locally
+
+- Fixed the benchmark's dependence on file-row order. Each adaptive batch is sorted by its feature rows and
+  then permuted using the run seed and batch number. FIFO buffers still prefer newer batches. Within a batch
+  the seeded order determines which admitted observations fit. Predictions are recorded before the update
+  and saved against their original row IDs. Phase 5 diagnostics replay their historical input order.
+- Fixed kNN and One-Class SVM at capacity zero. They retain their Batch-1 fit sets and keep the online buffer
+  empty. KC-NN and A5 also keep an empty online buffer at zero capacity.
+- Verified the original 378 tests and the updated 388 tests. Ten new regression cases exercise five
+  buffered detectors at capacities zero and three. On the original code nine of those cases failed.
+  Local verification used Python 3.14.0, NumPy 2.4.1, pandas 3.0.0, SciPy 1.17.1, scikit-learn 1.8.0
+  and pytest 9.2.0. The checked-in virtual environment points to another machine. Verification used a
+  separate local environment with the installed numerical stack and the bundled pure-Python test packages.
+- Ran `python -B scripts/run_benchmark_v2.py --split dev --gases 4 --seeds 1 --tag smoke-audit-closure-acetaldehyde-seed0`.
+  The new directory under `results/v2_dev/phase6_benchmark/` contains 23 detectors, 3,188 shared evaluation
+  rows per detector, 92 detector-batch update records and a `COMPLETE` marker. The config, source and data
+  hashes matched, and the recorded predictions matched the recorded thresholds. The manifest identifies
+  the parent commit and the working-tree changes because the smoke run preceded the audit checkpoint.
+- The approved work ends at this smoke run. Phase 7 tuning and the V2 locked evaluation are pending.
+  The protocol records the current cold-start locked procedure and its distinction from continuous
+  adaptation. Existing V1, Phase 5 and historical smoke artifacts were preserved.
+
+---
+
 ## 2026-11-28 · Phase 6 audit and corrections (protocol revision 2; benchmark still NOT run)
 
 **Independent audit** of the Phase 6 code, recommending approval after minor corrections. All 23 detectors were

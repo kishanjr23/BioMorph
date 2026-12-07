@@ -8,6 +8,7 @@ cost accounting, the locked-batch guard and an end-to-end driver run into a temp
 import importlib.util
 import json
 from argparse import Namespace
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -345,6 +346,33 @@ def test_samples_in_one_batch_do_not_influence_each_other(df, X, name):
     np.testing.assert_array_equal(a[1:], _score(det, Zp)[0][1:])
 
 
+@pytest.mark.parametrize("name", ["akNN-E [naive]", "akNN-cos [naive]", "aKC-NN [naive]", "aOCSVM [naive]", A5])
+@pytest.mark.parametrize("cap", [0, 3])
+def test_bounded_memory_is_independent_of_batch_row_order(df, X, name, cap):
+    # Force an overflow for positive capacities, including for A5's trusted admissions.
+    shared = {**CFG["shared"], "buffer": cap, "fly_online": {**CFG["shared"]["fly_online"], "buffer_size": cap}}
+    cfg = {**CFG, "shared": shared}
+    spec = next(spec for spec in BR.specs(shared) if spec.name == name)
+    policy = replace(spec.policy, gated=False, q_trust=1.0)
+    split = make_split(df, GAS, SEED)
+
+    def run(test_idx):
+        factory = BR.factory(spec, cfg, GAS)
+        detector = factory(SEED)
+        trial = run_batch_causal(name, lambda seed: detector, df, X, replace(split, test_idx=test_idx),
+                                 policy, batches=BATCHES, track_costs=False)
+        buffer = detector.memory_.buffer_ if name == A5 else detector.added_
+        return trial, buffer
+
+    first, first_buffer = run(split.test_idx)
+    shuffled, shuffled_buffer = run(np.random.default_rng(8).permutation(split.test_idx))
+    assert first.updates[0]["n_trusted" if name == A5 else "n_accepted"] > cap
+    assert len(first_buffer) == cap
+    np.testing.assert_array_equal(first_buffer, shuffled_buffer)
+    pd.testing.assert_frame_equal(first.samples.sort_values("row").reset_index(drop=True),
+                                  shuffled.samples.sort_values("row").reset_index(drop=True), check_exact=True)
+
+
 @pytest.mark.parametrize("name", list(SPECS))
 def test_costs_are_logged_for_every_detector(df, X, name):
     r = _baseline(name, df, X)
@@ -544,6 +572,7 @@ def test_saved_run_reproduces_exactly_and_records_provenance(tmp_path):
     for k in ("code_sha256", "data_sha256", "uncommitted_code", "seed_list", "argv", "config_hash", "git_commit"):
         assert k in man, k
     assert man["seed_list"] == [0] and len(man["code_sha256"]) == 64
+    assert man["adaptive_batch_order"] == "seeded_feature_permutation"
     assert (tmp_path / "a" / "COMPLETE").exists()
     mac = pd.read_csv(tmp_path / "a" / "macro.csv")
     assert {"n_gases_flag_constant_prediction", "n_gases_flag_rejects_novelty"} <= set(mac.columns)

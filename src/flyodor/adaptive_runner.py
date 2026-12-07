@@ -9,6 +9,9 @@ docs/PHASE5_ADAPTATION_DESIGN.md Section 1). For each batch b in order:
   5. decide eligibility / acceptance / trust from those scores only (no labels)
   6. update the memory, then move to batch b+1
 
+The benchmark processes each adaptive batch in a seeded permutation of its feature rows.
+This gives bounded buffers a deterministic choice when only part of a batch fits.
+
 Synthetic streams have a true time order, so `run_stream` applies the same steps per sample.
 
 Labels enter ONLY in `evaluate_adaptation`, after the run.
@@ -169,7 +172,8 @@ class AdaptiveRun:
 
 def run_batch_causal(name, factory, df: pd.DataFrame, X: np.ndarray, s: Split,
                      policy: AdaptationPolicy, batches=DEV_BATCHES, allow_locked: bool = False,
-                     track_costs: bool = True) -> AdaptiveRun:
+                     track_costs: bool = True, *, preserve_input_order: bool = False) -> AdaptiveRun:
+    """Run the benchmark order by default. Phase 5 replay can use its historical input order."""
     batches = tuple(batches)
     if not allow_locked and set(batches) & set(LOCKED_BATCHES):
         raise PermissionError("batches 6-10 are locked for the final V2 evaluation (Phase 8)")
@@ -194,14 +198,25 @@ def run_batch_causal(name, factory, df: pd.DataFrame, X: np.ndarray, s: Split,
         idx = s.test_idx[batch[s.test_idx] == b]
         if len(idx) == 0:
             raise ValueError(f"batch {b} has no test samples")
-        Zb = scaler.transform(X[idx])                                   # 1
+        Xb = X[idx]
+        record_order = slice(None)
+        if adaptive and not preserve_input_order:
+            # Canonicalize feature rows so the same seed permutes the same observations
+            # regardless of file order. Identical feature rows are interchangeable in memory.
+            canonical = np.lexsort(Xb.T[::-1])
+            order = np.random.default_rng([s.seed, b]).permutation(canonical)
+            Xb = Xb[order]
+            record_order = np.argsort(order)
+        Zb = scaler.transform(Xb)                                     # 1
         t0 = time.perf_counter()
         sb, codes = _score(det, Zb)                                     # 2-3 (pure)
         t_score = time.perf_counter() - t0
         elig, acc, trust = decide(sb, policy, th)                       # 5 (own scores only)
-        rows.append(pd.DataFrame({"row": idx, "batch": b, "score": sb, "pred_novel": sb > th.decision,
-                                  "eligible": elig & adaptive, "accepted": acc & adaptive,
-                                  "trusted": trust & adaptive, "tau_decision": th.decision}))  # 4
+        rows.append(pd.DataFrame({"row": idx, "batch": b, "score": sb[record_order],
+                                  "pred_novel": sb[record_order] > th.decision,
+                                  "eligible": elig[record_order] & adaptive,
+                                  "accepted": acc[record_order] & adaptive,
+                                  "trusted": trust[record_order] & adaptive, "tau_decision": th.decision}))  # 4
         q = np.quantile(sb, [0.05, 0.25, 0.5, 0.75, 0.95])
         entry = {"batch": b, "tau_decision": th.decision, "tau_accept": th.accept, "tau_trust": th.trust,
                  "score_q05": q[0], "score_q25": q[1], "score_q50": q[2], "score_q75": q[3], "score_q95": q[4],

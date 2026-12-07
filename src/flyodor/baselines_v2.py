@@ -25,6 +25,8 @@ class AdaptiveKNN(KNNDetector):
     def __init__(self, k: int = 5, metric: str = "euclidean", max_added: int = 2000):
         super().__init__(k=k, metric=metric)
         self.max_added = int(max_added)
+        if self.max_added < 0:
+            raise ValueError("max_added must be non-negative")
 
     def fit(self, X, y=None):
         self.base_ = np.asarray(X, float)
@@ -33,7 +35,7 @@ class AdaptiveKNN(KNNDetector):
 
     def update(self, X, gate):
         gate = np.asarray(gate, bool)
-        if not gate.any():
+        if self.max_added == 0 or not gate.any():
             return
         self.added_ = np.vstack([self.added_, np.asarray(X, float)[gate]])[-self.max_added:]
         ref = np.vstack([self.base_, self.added_])
@@ -72,6 +74,8 @@ class AdaptiveOCSVM(OCSVMDetector):
 
     def __init__(self, nu: float = 0.05, gamma_mult: float = 1.0, window: int | None = None):
         super().__init__(nu=nu, gamma_mult=gamma_mult)
+        if window is not None and int(window) < 0:
+            raise ValueError("window must be non-negative")
         self.window = window
 
     def fit(self, X, y=None):
@@ -85,7 +89,7 @@ class AdaptiveOCSVM(OCSVMDetector):
 
     def update(self, X, gate):
         gate = np.asarray(gate, bool)
-        if not gate.any():
+        if self.window_ == 0 or not gate.any():
             return
         self.added_ = np.vstack([self.added_, np.asarray(X, float)[gate]])[-self.window_:]
         self.model_ = OneClassSVM(kernel="rbf", nu=self.nu, gamma=self.gamma_).fit(

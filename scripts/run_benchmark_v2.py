@@ -166,6 +166,7 @@ def run(args) -> Path:
     manifest = {"split": args.split, "batches": list(batches), "gases": args.gases, "seeds": args.seeds,
                 "detectors": [s.name for s in specs], "config_hash": h, "config_status": cfg.get("status"),
                 "seed_list": list(range(args.seeds)), "argv": sys.argv,
+                "adaptive_batch_order": "seeded_feature_permutation",
                 "git_commit": git_commit(), "uncommitted_code": dirty, "code_sha256": code_sha256(),
                 "data_sha256": data_sha256(), "python": platform.python_version(), "numpy": np.__version__,
                 "pandas": pd.__version__, "sklearn": sklearn.__version__,

@@ -1,8 +1,8 @@
 # Phase 6: Benchmark protocol (V2)
 
-**Revision 2 (2026-11-28):** corrected after the independent Phase 6 audit; changes are listed in Section 13.
+**Revision 2 (2026-11-28), with Phase 6 audit closure (2026-12-07).** Section 13 records the changes.
 
-**Status:** framework implemented and tested. **The benchmark has NOT been run.** Running it on the locked
+**Status:** framework implemented and verified with a development smoke run. The locked benchmark is pending. Running it on the locked
 batches requires:
 
 1. approval of this protocol;
@@ -22,7 +22,7 @@ Code:
 - `src/flyodor/adaptive_runner.py`: batch-causal runner, cost and memory accounting;
 - `src/flyodor/adaptation.py`: the fly adaptive memory;
 - `scripts/run_benchmark_v2.py`: driver;
-- `tests/test_benchmark_framework.py`: 193 tests.
+- `tests/test_benchmark_framework.py`: 203 tests.
 
 ---
 
@@ -65,6 +65,15 @@ re-evaluation of previously seen data, not a pristine hold-out.
   - A batch with no test samples raises an error.
   - Each batch is scored as a whole with the current model and its predictions are recorded; the model is
     updated afterwards.
+  - The benchmark sorts feature rows into a canonical order, then permutes them using the run seed and batch
+    number. All adaptive detectors see the same permutation. Bounded buffers prefer newer batches and take a
+    seed-controlled subset of admitted rows when only part of a batch fits. Scores, predictions and update
+    masks are saved against the original input rows. Selection uses feature values and the detector's own
+    gate. Capacity zero disables the online buffer. Phase 5 diagnostics replay the historical input order.
+
+The primary locked run is a cold start after a gap: models fit and calibrate on Batch 1 and begin their
+test-then-update sequence at Batch 6. Continuous adaptation through intermediate batches is a separate
+scenario. Any change to the primary scenario must be fixed before Phase 7 model selection.
 
 ## 2. Detectors (23 = 22 compared + Random)
 
@@ -252,7 +261,7 @@ recorded separately (Section 10).
   `samples.npz`.
 - **Run metadata:** `config.json`, `manifest.json` and `splits.csv`. The manifest records:
   - config hash and status;
-  - seeds and command line;
+  - seeds, command line and adaptive batch ordering;
   - git commit, the list of uncommitted code files, and SHA-256 of the code and of the raw data;
   - library versions.
 - **Completion marker:** `COMPLETE` is written last; a folder without it is an interrupted run.
@@ -324,7 +333,7 @@ The descriptive rule of Section 6 is reported next to these results; **inference
 
 ## 9. Automated safeguards
 
-`tests/test_benchmark_framework.py` has 193 tests. Related tests sit in `test_adaptation.py`,
+`tests/test_benchmark_framework.py` has 203 tests. Related tests sit in `test_adaptation.py`,
 `test_protocol_v2.py` and `test_memory_v2.py`.
 
 | Requirement | Tests |
@@ -333,6 +342,7 @@ The descriptive rule of Section 6 is reported next to these results; **inference
 | Scoring leaves state unchanged | `test_scoring_never_changes_detector_state` (state hash, all 23) |
 | Causal order | `test_causality_future_batch_cannot_change_earlier_results` (23); `test_runner_enforces_chronological_order_and_rejects_empty_batches` |
 | No influence within a batch | `test_samples_in_one_batch_do_not_influence_each_other` (23) |
+| File-row order and zero capacity | Permuting development rows preserves retained state, recorded predictions and later-batch scores for kNN, KC-NN, SVM and A5. A zero cap retains no online rows (10 cases). |
 | Label leakage | `test_test_labels_never_reach_the_detector` (23) |
 | State isolation | `test_state_isolation_and_reproducibility` (23); `test_factory_instances_share_no_state` (14) |
 | Matched contrasts | `test_pairing_is_explicit`; `test_fly_a3_and_a4_memories_are_identical_except_for_the_gate`; `test_benchmark_a5_protects_only_cells_of_its_bounded_trusted_buffer`; `test_trusted_core_flag_limits_protection_to_the_online_buffer` |
@@ -361,12 +371,16 @@ Full suite at revision 2: **378 passed**. The v1 sources and v1 results are unch
 5. Output goes only to `results/v2_locked/<tag>/` (`--out-root` is refused). Parameters are never changed
    after this run.
 
-## 11. Smoke run (framework check only, not a result)
+## 11. Development smoke runs
 
 `results/v2_dev/phase6_benchmark/smoke-acetaldehyde-seed0/` covers development batches 2–5 only (verified):
 23 detectors, one gas, one seed, 28 s. It was produced **before** revision 2. Its A5 is the Phase-5
 Batch-1-core version, its static contamination shows 0.0, and its manifest has no code hash. It is kept
-unchanged as a record. A full development run is estimated at about 47 minutes.
+unchanged as a record. A full development run was originally estimated at about 47 minutes.
+
+The audit-closure smoke run, `results/v2_dev/phase6_benchmark/smoke-audit-closure-acetaldehyde-seed0/`,
+uses the same gas, seed and batches with all 23 detectors. See its `manifest.json` and `COMPLETE` marker
+for provenance. Its purpose is to verify the updated benchmark path before Phase 7 model selection.
 
 ## 12. Deferred to Phase 9
 
@@ -408,3 +422,7 @@ unchanged as a record. A full development run is estimated at about 47 minutes.
   - eligibility and trust flags saved.
 - **Phase 7:** binding tuning-effort rule added.
 - **Tests:** 86 benchmark tests and 2 runner/memory tests added.
+
+**Phase 6 audit closure (2026-12-07):** seeded within-batch ordering for benchmark adaptation, explicit
+zero-capacity behavior, tests for row-order invariance and buffer limits, and a new development smoke run.
+The locked benchmark and Phase 7 selection remain pending.
