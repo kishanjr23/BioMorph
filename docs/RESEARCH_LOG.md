@@ -4,6 +4,32 @@ Newest first. Each entry records what was done, what was found, and what was dec
 
 ---
 
+## 2026-12-08 · Phase 8 pre-lock analysis and audit completed
+
+- Implemented the revision-2 paired bootstrap, the five primary and eleven secondary contrasts, and
+  development-only comparison of continuous adaptation with a cold replay. The verifier reconstructs
+  the shared splits, reads recorded predictions and thresholds, recomputes metrics, and checks the
+  provenance hashes, payload inventory and completion marker.
+- All 403 tests passed. The verifier rejected a missing completion marker, a changed payload, a split hash
+  edited and rehashed in the manifest, and a metric edited and rehashed without a matching prediction
+  change. Synthetic tests compared the bootstrap with a reference calculation and exercised the joint
+  and false-alarm decision rules.
+- Verified the development paths for 23 detectors, five gases and seeds 0 and 1 using 2,000 bootstrap
+  draws for the continuous archive. The audit covers 920 detector-batch cells in the continuous run
+  and 460 in the cold replay. F1 and F2 rows are present and all confirmatory claim flags are false.
+- On shared development batches 4–5, the A4 continuous path reduced macro FPR by 13.52 percentage
+  points, reduced novel detection by 19.58 points, and reduced balanced accuracy by 3.03 points
+  relative to the cold replay. For Ammonia, average TPR shifted from 97.5% to 0%. These batches were
+  used for Phase 7 and this comparison uses two seeds, so it is exploratory. The distinction between
+  score ranking and the operational threshold is visible in Ammonia's continuous AUROC of 0.799.
+- The primary plan remains Batch 1 fit/calibration and Batch 6 cold start, with 20 seeds. The V1 study
+  previously examined batches 6–10. The one-attempt locked benchmark is pending explicit approval of
+  `0bed28c343b65f88`. No locked evaluation was performed in this audit.
+- Evidence: [Phase 8 plan](PHASE8_EVALUATION.md), [development analysis summary](../results/v2_dev/phase8_development/analysis/summary.json),
+  and [paired replay results](../results/v2_dev/phase8_development/analysis/continuous_vs_cold_by_gas.csv).
+
+---
+
 ## 2026-12-08 · Phase 7 development tuning completed
 
 - Selected settings entirely on Batches 1–5 using five outer gases and four inner pseudo-novel

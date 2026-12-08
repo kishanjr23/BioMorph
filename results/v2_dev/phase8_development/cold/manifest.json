@@ -1,0 +1,99 @@
+{
+ "split": "dev",
+ "batches": [
+  4,
+  5
+ ],
+ "gases": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "seeds": 2,
+ "detectors": [
+  "Mahalanobis",
+  "kNN (Euclidean)",
+  "kNN (cosine)",
+  "One-Class SVM",
+  "Isolation Forest",
+  "Fly binary (A0)",
+  "Fly graded (A1)",
+  "KC-NN",
+  "Random (sanity)",
+  "aMahalanobis [gated]",
+  "aMahalanobis [naive]",
+  "akNN-E [gated]",
+  "akNN-E [naive]",
+  "akNN-cos [gated]",
+  "akNN-cos [naive]",
+  "aOCSVM [gated]",
+  "aOCSVM [naive]",
+  "aKC-NN [gated]",
+  "aKC-NN [naive]",
+  "Fly A2 naive, no recovery",
+  "Fly A3 naive + recovery",
+  "Fly A4 gated + recovery",
+  "Fly A5 gated + recovery + trusted buffer"
+ ],
+ "config_hash": "0bed28c343b65f88",
+ "config_status": "frozen",
+ "seed_list": [
+  0,
+  1
+ ],
+ "argv": [
+  "scripts/run_benchmark_v2.py",
+  "--split",
+  "dev",
+  "--config",
+  "results/v2_dev/phase7/frozen_config.json",
+  "--seeds",
+  "2",
+  "--out-root",
+  "results/v2_dev/phase8_development",
+  "--tag",
+  "cold",
+  "--dev-start-batch",
+  "4"
+ ],
+ "adaptive_batch_order": "seeded_feature_permutation",
+ "git_commit": "df02d13d6e91b8b542cfab0c6097004f97f810d4",
+ "uncommitted_code": [
+  "scripts/run_benchmark_v2.py",
+  "scripts/analyze_benchmark_v2.py",
+  "src/flyodor/benchmark_analysis.py",
+  "tests/test_phase8_analysis.py"
+ ],
+ "code_sha256": "18214b74f17d4b61947d9b452e3702d0c66292a896596e792f0d2ddb833634ae",
+ "data_sha256": "710c96f33b235e898a86084a853d2cf1f128888b241404a6c28d935490857430",
+ "input_batches": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "artifacts_sha256": {
+  "config.json": "49366391c358738a928223dc6c6f9f7d6498a12b3cbbc5c56701f66becb3aef0",
+  "per_batch.csv": "58add0ee31cee96c675996911320f0cb57efbab6f23c3383c5054b409819f038",
+  "costs.csv": "7ababd7d8ec7de9cb795e7e6a142c8f91aec0dd3c8e72d8886ae9ab6faf4764c",
+  "updates.csv": "125cffebbb05612013e3e2f3afb4da75833d604f3df9c45310b8dedc7cf06a1a",
+  "splits.csv": "3775ebf6e6e50e2261927821ea835ac6a6ac48bd3447408e8690a9855ade78a9",
+  "samples.npz": "05f0c04ccc897e718edc2b6975c0b3aa82e7ba7d322338af8cad3811f1626173",
+  "macro.csv": "0d95b09f83f889fffa14d98aee5fec720a0fac2f0e9353e6db4bf1fc31c00f83",
+  "per_gas.csv": "8bfc8800f78cc495abb7d3a26641e309954839f47027aa23faa9ab3c4d1ddc3d",
+  "per_batch_mean.csv": "fadee6da7c4be1f3536111058919c3e262d0dbe9dcc3e8584c8d52afbd4bb3f3",
+  "costs_mean.csv": "e9c9fc31b774ede3104458d0c8763318f4f1ccd7e15a3f06a82a4267483918b9"
+ },
+ "fit_calibration_batch": 1,
+ "first_update_batch": 4,
+ "prior_v1_exposure": false,
+ "python": "3.14.0",
+ "numpy": "2.4.1",
+ "pandas": "3.0.0",
+ "sklearn": "1.8.0",
+ "started_tag": "cold",
+ "finished": "2026-12-08 08:57:30"
+}

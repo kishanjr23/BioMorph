@@ -22,6 +22,7 @@ import argparse
 import hashlib
 import json
 import platform
+import re
 import subprocess
 import sys
 import time
@@ -38,7 +39,7 @@ from flyodor import bench_metrics as BM  # noqa: E402
 from flyodor import bench_registry as BR  # noqa: E402
 from flyodor import config as C  # noqa: E402
 from flyodor.adaptive_runner import DEV_BATCHES, LOCKED_BATCHES, run_batch_causal  # noqa: E402
-from flyodor.data import feature_matrix, load_all  # noqa: E402
+from flyodor.data import feature_matrix, load_all, load_batch  # noqa: E402
 from flyodor.protocol import make_split  # noqa: E402
 
 
@@ -82,8 +83,48 @@ def code_sha256() -> str:
     return sha256_files(list((ROOT / "src" / "flyodor").glob("*.py")) + [Path(__file__).resolve()])
 
 
-def data_sha256() -> str:
-    return sha256_files([p for p in C.RAW_DIR.rglob("*") if p.is_file()])
+FROZEN = Path("results/v2_dev/phase7/frozen_config.json")
+RUN_FILES = ("config.json", "per_batch.csv", "costs.csv", "updates.csv", "splits.csv", "samples.npz",
+             "macro.csv", "per_gas.csv", "per_batch_mean.csv", "costs_mean.csv")
+
+
+def fingerprint(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def data_sha256(batches=range(1, C.N_BATCHES + 1)) -> str:
+    return sha256_files([C.RAW_DIR / f"batch{b}.dat" for b in batches])
+
+
+def analysis_sha256() -> str:
+    return sha256_files([ROOT / "src/flyodor/benchmark_analysis.py", ROOT / "src/flyodor/stats.py",
+                         ROOT / "scripts/analyze_benchmark_v2.py"])
+
+
+def verify_locked_spec(args, cfg, h):
+    if (args.gases != list(C.PRIMARY_HELDOUT_GASES) or args.seeds != C.N_SEEDS
+            or args.detectors or getattr(args, "dev_start_batch", None) is not None):
+        raise SystemExit("Locked evaluation requires all 23 detectors, five gases, and 20 seeds")
+    try:
+        committed = json.loads(subprocess.check_output(["git", "show", f"HEAD:{FROZEN.as_posix()}"], cwd=ROOT))
+        receipt = subprocess.check_output(["git", "show", f"HEAD:{(FROZEN.parent / 'COMPLETE').as_posix()}"],
+                                          cwd=ROOT, text=True).strip()
+    except (subprocess.CalledProcessError, OSError, ValueError):
+        raise SystemExit("Could not verify the committed Phase 7 configuration and hash") from None
+    if cfg != committed or h != receipt or cfg.get("schema_version") != 2:
+        raise SystemExit("Locked evaluation requires the Phase 7 configuration and hash committed in this checkout")
+
+
+def reserve_locked(base, tag, h):
+    base.mkdir(parents=True, exist_ok=True)
+    if any(p.is_dir() for p in base.iterdir()):
+        raise SystemExit("A locked evaluation directory already exists")
+    try:
+        with (base / "ATTEMPT.json").open("x", encoding="utf-8") as stream:
+            json.dump({"tag": tag, "config_hash": h, "git_commit": git_commit()}, stream)
+    except FileExistsError:
+        raise SystemExit("The locked evaluation attempt was already reserved") from None
 
 
 def resolve(args):
@@ -100,7 +141,8 @@ def resolve(args):
         if getattr(args, "out_root", None):
             raise SystemExit("--out-root is not allowed for locked runs (output must go to results/v2_locked)")
         return cfg, h, LOCKED_BATCHES, ROOT / "results" / "v2_locked", True
-    return cfg, h, DEV_BATCHES, ROOT / "results" / "v2_dev" / "phase6_benchmark", False
+    start = getattr(args, "dev_start_batch", None) or DEV_BATCHES[0]
+    return cfg, h, tuple(b for b in DEV_BATCHES if b >= start), ROOT / "results" / "v2_dev" / "phase6_benchmark", False
 
 
 def run(args) -> Path:
@@ -111,14 +153,29 @@ def run(args) -> Path:
     if getattr(args, "out_root", None):                     # dev/tests only (refused for locked in resolve)
         base = Path(args.out_root)
     tag = args.tag or time.strftime("%Y%m%d-%H%M%S")
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,99}", tag) or tag.endswith("."):
+        raise SystemExit("The run tag must be a single directory name")
+    registry = BR.specs(cfg.get("shared"))
+    valid_names = {s.name for s in registry}
+    if (not args.gases or set(args.gases) - set(C.PRIMARY_HELDOUT_GASES)
+            or len(set(args.gases)) != len(args.gases) or args.seeds < 1):
+        raise SystemExit("Use distinct primary gases and at least one seed")
+    if args.detectors and (set(args.detectors) - valid_names or len(set(args.detectors)) != len(args.detectors)):
+        raise SystemExit("Use distinct names from the benchmark registry")
+    if allow_locked:
+        verify_locked_spec(args, cfg, h)
+        reserve_locked(base, tag, h)
     out = base / tag
+    if not allow_locked and out.resolve().is_relative_to(ROOT / "results" / "v2_locked"):
+        raise SystemExit("Development output must stay outside the locked result root")
     if out.exists():
         raise SystemExit(f"{out} exists; previous results are never overwritten")
     out.mkdir(parents=True)
     (out / "config.json").write_text(json.dumps(cfg, indent=1))
 
-    specs = [s for s in BR.specs(cfg.get("shared")) if not args.detectors or s.name in args.detectors]
-    df = load_all()
+    specs = [s for s in registry if not args.detectors or s.name in args.detectors]
+    input_batches = tuple(range(1, C.N_BATCHES + 1)) if allow_locked else (C.TRAIN_BATCH, *DEV_BATCHES)
+    df = load_all() if allow_locked else pd.concat([load_batch(b) for b in input_batches], ignore_index=True)
     X = feature_matrix(df)
     gas_all = df["gas_id"].to_numpy()
 
@@ -169,9 +226,15 @@ def run(args) -> Path:
                 "seed_list": list(range(args.seeds)), "argv": sys.argv,
                 "adaptive_batch_order": "seeded_feature_permutation",
                 "git_commit": git_commit(), "uncommitted_code": dirty, "code_sha256": code_sha256(),
-                "data_sha256": data_sha256(), "python": platform.python_version(), "numpy": np.__version__,
+                "data_sha256": data_sha256(input_batches), "input_batches": list(input_batches),
+                "artifacts_sha256": {name: fingerprint(out / name) for name in RUN_FILES},
+                "fit_calibration_batch": C.TRAIN_BATCH, "first_update_batch": batches[0],
+                "prior_v1_exposure": allow_locked,
+                "python": platform.python_version(), "numpy": np.__version__,
                 "pandas": pd.__version__, "sklearn": sklearn.__version__,
                 "started_tag": tag, "finished": time.strftime("%Y-%m-%d %H:%M:%S")}
+    if allow_locked:
+        manifest.update({"analysis_sha256": analysis_sha256(), "approved_config_hash": args.locked_approval})
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
     (out / "COMPLETE").write_text(manifest["finished"] + "\n")
     return out
@@ -185,6 +248,7 @@ def main(argv=None):
     p.add_argument("--gases", type=int, nargs="+", default=list(C.PRIMARY_HELDOUT_GASES))
     p.add_argument("--seeds", type=int, default=C.N_SEEDS)
     p.add_argument("--detectors", nargs="+")
+    p.add_argument("--dev-start-batch", type=int, choices=DEV_BATCHES, help="Start a development cold replay")
     p.add_argument("--tag")
     p.add_argument("--out-root", help=argparse.SUPPRESS)
     out = run(p.parse_args(argv))

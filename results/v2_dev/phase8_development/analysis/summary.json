@@ -1,0 +1,14 @@
+{
+  "confirmatory": false,
+  "primary_comparisons": 5,
+  "secondary_comparisons": 11,
+  "supports_architectural_advantage": false,
+  "replicates": 2000,
+  "bootstrap_seed": 20261208,
+  "source_tag": "continuous",
+  "source_manifest_sha256": "8990a2e371122dce8157b029bac9d7e2ef7bad906a72245c8261270f5ada3ee2",
+  "config_hash": "0bed28c343b65f88",
+  "analysis_sha256": "89f590d199b73067263bb3e27560a1619885b17d692c54013ac8d223cbaf41af",
+  "prior_v1_exposure": false,
+  "cold_dev_manifest_sha256": "70c025b06a3393163f19cfd00962f59645a77e081a9bc2a75162165da0e659db"
+}

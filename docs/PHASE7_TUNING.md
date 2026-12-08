@@ -50,6 +50,7 @@ python -B scripts/tune_benchmark_v2.py --validate-only
 ```
 
 Completed per-outer-gas groups can be resumed on the same source, plan, dataset, and dependency versions.
+Reproduce the Phase 7 audit using source commit `df02d13d`. The Phase 8 driver uses the frozen configuration as an input.
 The validated frozen file and its hash are written under `results/v2_dev/phase7/`. Running a locked
 benchmark requires a separate approval for that exact hash.
 

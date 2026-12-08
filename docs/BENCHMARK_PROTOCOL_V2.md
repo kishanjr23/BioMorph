@@ -315,8 +315,9 @@ to the p_IUT values within each family.
   This comparison isolates the memory rule only where the selected encoders match.
 - **For C4**, "positive" means the gating benefit is larger for the fly memory than for that conventional
   model.
-- **Direction:** the tests are two-sided. A positive result needs Δ > 0 in the stated direction (the first
-  model better). A significant Δ < 0 is reported as the comparator being better.
+- **Direction:** the tests are two-sided. A positive result needs Δ > 0 for both endpoints in the stated
+  direction. The Phase 8 analysis also uses a family-wise joint check for either concordant direction.
+  See [the Phase 8 plan](PHASE8_EVALUATION.md) for the pre-lock decision rules.
 
 ### 8.4 Claims
 
@@ -334,8 +335,8 @@ The descriptive rule of Section 6 is reported next to these results; **inference
 - **Untested adaptation-path variability.** The bootstrap treats each adaptive trajectory as fixed given its
   batches. It captures seed and test-sample variability, but not how the adaptation path would vary with a
   different sample of the same batch.
-- **The bootstrap script is pending (Phase 8).** It will be written, tested on development output, and frozen
-  before the locked run.
+- The [Phase 8 analysis](PHASE8_EVALUATION.md) implements these methods and verifies benchmark artifacts
+  before inference. Its separate development analysis uses only batches 1–5.
 
 ## 9. Automated safeguards
 
@@ -374,8 +375,9 @@ Full suite at revision 2: **378 passed**. The v1 sources and v1 results are unch
    python scripts/run_benchmark_v2.py --split locked --config <frozen.json> --locked-approval <hash>
    ```
 
-5. Output goes only to `results/v2_locked/<tag>/` (`--out-root` is refused). Parameters are never changed
-   after this run.
+5. The driver requires the full precommitted grid and reserves one attempt. Output goes to
+   `results/v2_locked/<tag>/`. A verifier checks completeness and correctness before inference.
+   See [the Phase 8 plan](PHASE8_EVALUATION.md).
 
 ## 11. Development smoke runs
 
