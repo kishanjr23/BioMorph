@@ -128,7 +128,8 @@ def run(args) -> Path:
             s = make_split(df, g, seed)                     # ONE split, shared by every detector
             splits.append({"heldout_gas": g, "seed": seed, "split_sha": split_digest(s)})
             for spec in specs:
-                r = run_batch_causal(spec.name, BR.factory(spec, cfg, g), df, X, s, spec.policy,
+                factory, policy = BR.configured(spec, cfg, g)
+                r = run_batch_causal(spec.name, factory, df, X, s, policy,
                                      batches=batches, allow_locked=allow_locked)
                 rows = r.samples["row"].to_numpy()
                 novel = (gas_all[rows] == g).astype(int)    # labels: AFTER the run, evaluation only

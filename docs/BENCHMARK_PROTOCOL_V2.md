@@ -2,7 +2,7 @@
 
 **Revision 2 (2026-11-28), with Phase 6 audit closure (2026-12-07).** Section 13 records the changes.
 
-**Status:** framework implemented and verified with a development smoke run. The locked benchmark is pending. Running it on the locked
+**Status:** framework verified and Phase 7 model selection uses the [development tuning plan](PHASE7_TUNING.md). The locked benchmark is pending. Running it on the locked
 batches requires:
 
 1. approval of this protocol;
@@ -77,6 +77,8 @@ scenario. Any change to the primary scenario must be fixed before Phase 7 model 
 
 ## 2. Detectors (23 = 22 compared + Random)
 
+The parameter values in this table describe the Phase 6 provisional configuration. See the frozen Phase 7 configuration for selected values.
+
 | Group | Detector | What adapts | Online memory | KC encoder | Labels |
 |---|---|---|---|---|---|
 | Static, conventional | Mahalanobis (Ledoit–Wolf, class means) | — | — | no | **Batch-1 familiar-gas labels** |
@@ -96,8 +98,9 @@ scenario. Any change to the primary scenario must be fixed before Phase 7 model 
 | | Fly A2 (no recovery), Fly A3 (+ recovery) | As A4, ungated | fixed 2,000 weights | yes | none |
 | Sanity check | Random | — | — | no | none |
 
-KC-NN and aKC-NN use **the fly model's own KC encoder** (same wiring seed, size, sparsity and fan-in). Fly A1
-vs KC-NN, and A4 vs aKC-NN, therefore isolate the familiarity-memory rule from the expansion code.
+KC-NN and aKC-NN use **the fly model's KC encoder design**. Their Phase 6 provisional settings share the fly
+encoder size, sparsity and fan-in. Phase 7 selects their encoders independently. A1 vs KC-NN and A4 vs aKC-NN
+compare complete detectors wherever the selected encoder settings differ.
 
 Isolation Forest has no adaptive version; none was requested, and it has no natural incremental form.
 
@@ -137,8 +140,8 @@ reproducible.
 | Historical information | The Batch-1 fit set and Batch-1 calibration set; earlier test batches only through the model's own state |
 | Adaptation schedule | Once per batch, after scoring (same runner) |
 | Labels | Batch-1 labels of familiar gases (training); **never a test label**. Gates, updates and recalibration use the model's own scores only (tested for all 23 by permuting the labels) |
-| Calibration | Quantiles of the model's own Batch-1 calibration scores: decision q = 0.95, accept q = 0.8, trust q = 0.5. **Static models use the same shared decision quantile** (tested). After each update, every adaptive model is recalibrated the same way |
-| Reference memory | One shared cap of 500 online samples for every buffer-based model and for A5's trusted buffer |
+| Calibration | Quantiles of the model's own Batch-1 calibration scores: decision q = 0.95 throughout, trust q = 0.5, and accept q = 0.8 provisionally or selected in Phase 7. **Static models use the same shared decision quantile** (tested). After each update, every adaptive model is recalibrated the same way |
+| Reference memory | Provisional cap of 500 online samples. Phase 7 selects a cap for each adaptive buffer baseline. A5's trusted cap remains 500 |
 | Hyperparameters | One configuration object, per held-out gas, chosen without that gas's labels |
 
 ### 3.2 The common confidence gate
@@ -147,8 +150,9 @@ The same `AdaptationPolicy` (GATED: update only on samples with score ≤ the mo
 applies to every gated model. Each one has a NAIVE twin that updates on every sample. This gives a 2 × 2
 design, memory type × gating.
 
-- **What "same gate" means:** the same *quantile of each model's own calibration scores*, not the same number
-  of accepted samples. Acceptance volume differs between models and is reported.
+- **What "same gate" means:** the same algorithm applied to each model's own calibration scores. Phase 7
+  may choose different acceptance quantiles across detector families. Matched gating pairs share settings
+  and change only whether the gate is applied. Acceptance volume is reported.
 - **What the 2 × 2 can show:** the "biological vs conventional" factor bundles different forgetting
   mechanisms (recovery vs first-in-first-out eviction vs running averages vs refitting). It can show that the
   *biological memory as a whole* behaves differently; it cannot attribute that to one mechanism.
@@ -190,7 +194,9 @@ design, memory type × gating.
 - the Phase-5 online defaults (δ_a = 0.8, ε_a = 0.01, n_cap = 5).
 
 That this matches the tuning files is tested. The provisional configuration is **for development runs only**.
-Phase 7 writes the frozen configuration, with the same schema and `"status": "frozen"`.
+Phase 7 writes a version-2 configuration with `"status": "frozen"`, a setting for each detector or matched
+group within each outer gas, and the actual evaluation counts. The driver also accepts the provisional schema.
+The complete grid, objective and folds are specified in [the Phase 7 plan](PHASE7_TUNING.md).
 
 The configuration hash is the first 16 hex characters of SHA-256 over sorted-key JSON. It does not depend on key
 order, it changes when any value changes (tested), and it covers the configuration only; code and data are
@@ -305,8 +311,8 @@ to the p_IUT values within each family.
 | | **C5:** Fly A1 vs each static conventional model | 5 | (same family) |
 | Exploratory (no claims; CIs only) | A5 vs A4 (trusted retention), A2 vs A3 (recovery), Fly A1 vs KC-NN (static memory rule), **A0 vs static models (v1 replication: v1's fly model was binary)**, all other pairs | — | none |
 
-- **C2 is not a separate test.** "Does the synaptic memory rule add value over storing the same KC codes?"
-  is answered by the aKC-NN element of C1. It was listed twice in revision 1.
+- **C2 is covered by C1.** Its aKC-NN comparison addresses performance against KC nearest-neighbour storage.
+  This comparison isolates the memory rule only where the selected encoders match.
 - **For C4**, "positive" means the gating benefit is larger for the fly memory than for that conventional
   model.
 - **Direction:** the tests are two-sided. A positive result needs Δ > 0 in the stated direction (the first
@@ -346,7 +352,7 @@ The descriptive rule of Section 6 is reported next to these results; **inference
 | Label leakage | `test_test_labels_never_reach_the_detector` (23) |
 | State isolation | `test_state_isolation_and_reproducibility` (23); `test_factory_instances_share_no_state` (14) |
 | Matched contrasts | `test_pairing_is_explicit`; `test_fly_a3_and_a4_memories_are_identical_except_for_the_gate`; `test_benchmark_a5_protects_only_cells_of_its_bounded_trusted_buffer`; `test_trusted_core_flag_limits_protection_to_the_online_buffer` |
-| Fairness | One policy per group; static models follow the shared decision quantile; one shared buffer cap |
+| Fairness | Provisional policies and shared cap; common decision quantile; Phase 7 tuned policy and matched pair settings |
 | Metrics | Hand-computed confusion metrics; AUROC and AUPRC edge cases; recorded predictions used; macro, per-gas and per-batch aggregation; v1 aggregation method; undefined contamination; NaN flags; per-gas flags block success; 5-point and strictly-better boundaries |
 | Costs and memory | Costs logged for all 23; bounded buffers; logs excluded; shared base buffer counted once; A5 stores no Batch-1 core |
 | Configuration hashing | Independent of key order, sensitive to values; wrong hash rejected |
@@ -425,4 +431,5 @@ for provenance. Its purpose is to verify the updated benchmark path before Phase
 
 **Phase 6 audit closure (2026-12-07):** seeded within-batch ordering for benchmark adaptation, explicit
 zero-capacity behavior, tests for row-order invariance and buffer limits, and a new development smoke run.
-The locked benchmark and Phase 7 selection remain pending.
+Phase 7 selection is tracked in the [development tuning plan](PHASE7_TUNING.md) and the research log. The
+locked benchmark is pending.

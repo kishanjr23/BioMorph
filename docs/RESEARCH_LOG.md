@@ -4,6 +4,27 @@ Newest first. Each entry records what was done, what was found, and what was dec
 
 ---
 
+## 2026-12-08 · Phase 7 development tuning completed
+
+- Selected settings entirely on Batches 1–5 using five outer gases and four inner pseudo-novel
+  gases per outer gas. Each fold used the common seed 0, Batch 1 fit and calibration, and
+  batch-macro scoring on Batches 2–5. The outer gas was removed before making the inner splits.
+- Recorded 1,860 group candidates, 3,310 detector-candidate entries and 52,960 batch scores.
+  No candidate failed. The largest searches reached the predeclared ceiling of 72 distinct
+  configurations per outer gas. The frozen file stores each detector's actual count.
+- Tuned the adaptive conventional pairs and A3/A4 jointly. A2 and A5 each used one matched
+  setting per outer gas. The independently selected encoders differ in the A4 vs aKC-NN comparison
+  for Ethanol, Ethylene and Acetaldehyde, and in the A1 vs KC-NN comparison for Ethanol and Acetone.
+  Those comparisons measure complete detector performance.
+- Froze and independently checked every recorded objective, selected candidate and split identity.
+  All 395 tests passed. The benchmark driver accepted the configuration and completed a 23-detector
+  development smoke run.
+  The frozen configuration hash is `0bed28c343b65f88`. The [configuration](../results/v2_dev/phase7/frozen_config.json)
+  and [tuning manifest](../results/v2_dev/phase7/manifest.json) link the selections to the experiment records.
+- The locked V2 evaluation remains pending. The exact frozen hash needs explicit approval before it is run.
+
+---
+
 ## 2026-12-07 · Phase 6 audit closed locally
 
 - Fixed the benchmark's dependence on file-row order. Each adaptive batch is sorted by its feature rows and

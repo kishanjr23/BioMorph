@@ -12,21 +12,21 @@ Groups
 All adaptive models share: the batch-causal test-then-update runner, the same AdaptationPolicy (GATED or
 UNGATED: same quantiles of their OWN Batch-1 calibration scores, same recalibration on Batch-1
 calibration samples after every update), the same label restrictions (no test labels, ever) and the same
-bounded online reference memory (`buffer` samples; the fly memory is a fixed set of KC weights).
+bounded online reference memory (per-detector caps after Phase 7; the fly memory uses KC weights).
 
 The configuration is a dict {gas_name: per-gas settings} + "shared"; `provisional_config()` builds the
 Phase-6 version from Batch-1-only tuning that already exists. Phase 7 writes a frozen file with the
-same schema.
+same benchmark interface and per-detector settings.
 """
 from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Callable
 
 from . import config as C
-from .adaptation import GATED, UNGATED, AdaptationPolicy, make_variant_memory
+from .adaptation import AdaptationPolicy, make_variant_memory
 from .baselines import (IsolationForestDetector, KNNDetector, MahalanobisDetector, OCSVMDetector,
                         RandomDetector)
 from .baselines_v2 import AdaptiveKNN, AdaptiveMahalanobis, AdaptiveOCSVM
@@ -118,11 +118,38 @@ def specs(shared: dict | None = None) -> list[BenchSpec]:
     return out
 
 
+FLY_ADAPTIVE_KEY = "Fly A4 gated + recovery"
+
+
+def tuning_key(spec: BenchSpec) -> str:
+    """A matched gating pair and the fly ablations share their model settings."""
+    if spec.name.startswith(("Fly A2 ", "Fly A3 ", "Fly A5 ")):
+        return FLY_ADAPTIVE_KEY
+    if spec.pair and spec.group == "adaptive-naive":
+        return spec.pair
+    return spec.name
+
+
+def candidate_setting(spec: BenchSpec, setting: dict, shared: dict):
+    """Build the detector factory and policy for a tuned candidate."""
+    model = setting["model"]
+    online = {**shared, **setting.get("online", {})}
+    policy = replace(spec.policy, q_accept=setting.get("q_accept", spec.policy.q_accept))
+    return lambda seed: spec.build(model, online, seed), policy
+
+
+def configured(spec: BenchSpec, cfg: dict, heldout_gas: int):
+    """Resolve the factory and policy for one outer fold and one detector."""
+    gas_cfg = cfg["gases"][C.GAS_NAMES[heldout_gas]]
+    shared = {**SHARED_DEFAULTS, **cfg.get("shared", {})}
+    if "detectors" in gas_cfg:
+        return candidate_setting(spec, gas_cfg["detectors"][tuning_key(spec)], shared)
+    return lambda seed: spec.build(gas_cfg, shared, seed), spec.policy
+
+
 def factory(spec: BenchSpec, cfg: dict, heldout_gas: int):
-    """seed -> unfitted detector, using the held-out gas's settings (chosen without that gas's labels)."""
-    g = cfg["gases"][C.GAS_NAMES[heldout_gas]]
-    sh = {**SHARED_DEFAULTS, **cfg.get("shared", {})}
-    return lambda seed: spec.build(g, sh, seed)
+    """seed -> unfitted detector, using only settings selected inside its outer fold."""
+    return configured(spec, cfg, heldout_gas)[0]
 
 
 # ------------------------------------------------------------------ configuration
