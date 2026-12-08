@@ -4,6 +4,27 @@ Newest first. Each entry records what was done, what was found, and what was dec
 
 ---
 
+## 2026-12-08 · Phase 8 locked benchmark completed and verified
+
+- The user delegated review and authorized the local run in this chat. The preflight confirmed that the
+  frozen configuration matched `0bed28c343b65f88` and its committed Phase 7 settings. The user’s local
+  indentation change had no effect on the settings or hash. The benchmark and analysis sources were
+  committed at `c1f304a3` before execution.
+- The single locked attempt used Batch 1 fit and calibration and began scoring and adapting at Batch 6.
+  It evaluated batches 6–10 across all five gases, 20 seeds and 23 detectors, for 2,300 detector runs
+  and 11,500 detector-batch cells. V1 previously examined these same batches.
+- The archive verifier passed. It reproduced the split hashes and metrics from the recorded sample
+  rows, predictions and thresholds, and checked the configuration, code, data and artifact hashes,
+  the attempt receipt and the `COMPLETE` marker. Each detector run contained 10,277 scored rows.
+- A4 recorded macro AUROC 0.547, balanced accuracy 50.9%, false-positive rate 65.6% and novel detection
+  rate 67.4%. Its macro ammonia detection rate was 34.2% across the locked batches and seeds. Gated
+  Mahalanobis led the five gated conventional baselines descriptively on both AUROC (0.595) and
+  balanced accuracy (55.4%). The Phase 9 paired analysis will test these descriptive differences.
+- [Locked manifest](../results/v2_locked/primary/manifest.json) SHA-256 `5856897944d73b3ffbf5ace191fb11ebf3810051f9cab8048e5c189a5bf3de2a`.
+  The [macro table](../results/v2_locked/primary/macro.csv) and the 193 MB sample archive remain local.
+
+---
+
 ## 2026-12-08 · Phase 8 pre-lock analysis and audit completed
 
 - Implemented the revision-2 paired bootstrap, the five primary and eleven secondary contrasts, and
