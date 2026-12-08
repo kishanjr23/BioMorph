@@ -1,0 +1,41 @@
+{
+  "split": "development",
+  "batches": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "seeds": [
+    0,
+    1
+  ],
+  "gases": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "config_hash": "0bed28c343b65f88",
+  "git_commit": "10df1eb796e4c6b355c416b718c58f01a42137d6",
+  "development_data_sha256": "710c96f33b235e898a86084a853d2cf1f128888b241404a6c28d935490857430",
+  "runner_sha256": "f539abd167e57aa0df23d7645a746c94118f9af5b848c69e58cee8c62da94bfb",
+  "caps": [
+    0,
+    100,
+    250,
+    500,
+    1000,
+    2000
+  ],
+  "accept_fraction": 0.1,
+  "artifacts_sha256": {
+    "per_batch.csv": "74d2e4b471149e32f9e9d1b8e9a224557cc8377fda1ec9b46f54bb3af912e73c",
+    "costs.csv": "4797f439d640530988e8461c2ed64a21917cdb854d62f690bff041fd646efb18",
+    "weight_histograms.csv": "315acda8b93a9e1629d55b806c0134b83430903195a069afb0488a11b3c92b6c",
+    "splits.csv": "3775ebf6e6e50e2261927821ea835ac6a6ac48bd3447408e8690a9855ade78a9",
+    "macro.csv": "e06b46470b04e1eeeae6baaf109ccb3ae7d90b03a1b06dbc996289ca0f010c47"
+  }
+}

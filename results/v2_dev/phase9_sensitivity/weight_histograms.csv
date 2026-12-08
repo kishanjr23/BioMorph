@@ -1,0 +1,641 @@
+arm,override_capacity,detector,heldout_gas,seed,batch,bin_0,bin_1,bin_2,bin_3,bin_4,bin_5,bin_6,bin_7,bin_8,bin_9
+frozen,-1,Fly binary (A0),1,0,2,1671,0,0,0,0,0,0,0,0,329
+frozen,-1,Fly binary (A0),1,0,3,1671,0,0,0,0,0,0,0,0,329
+frozen,-1,Fly binary (A0),1,0,4,1671,0,0,0,0,0,0,0,0,329
+frozen,-1,Fly binary (A0),1,0,5,1671,0,0,0,0,0,0,0,0,329
+frozen,-1,Fly binary (A0),1,1,2,1699,0,0,0,0,0,0,0,0,301
+frozen,-1,Fly binary (A0),1,1,3,1699,0,0,0,0,0,0,0,0,301
+frozen,-1,Fly binary (A0),1,1,4,1699,0,0,0,0,0,0,0,0,301
+frozen,-1,Fly binary (A0),1,1,5,1699,0,0,0,0,0,0,0,0,301
+frozen,-1,Fly graded (A1),1,0,2,1350,71,79,0,0,171,0,0,0,329
+frozen,-1,Fly graded (A1),1,0,3,1350,71,79,0,0,171,0,0,0,329
+frozen,-1,Fly graded (A1),1,0,4,1350,71,79,0,0,171,0,0,0,329
+frozen,-1,Fly graded (A1),1,0,5,1350,71,79,0,0,171,0,0,0,329
+frozen,-1,Fly graded (A1),1,1,2,1370,57,92,0,0,180,0,0,0,301
+frozen,-1,Fly graded (A1),1,1,3,1370,57,92,0,0,180,0,0,0,301
+frozen,-1,Fly graded (A1),1,1,4,1370,57,92,0,0,180,0,0,0,301
+frozen,-1,Fly graded (A1),1,1,5,1370,57,92,0,0,180,0,0,0,301
+frozen,-1,"Fly A2 naive, no recovery",1,0,2,1350,71,79,0,136,35,0,0,0,329
+frozen,-1,"Fly A2 naive, no recovery",1,0,3,1350,71,79,0,150,21,0,0,0,329
+frozen,-1,"Fly A2 naive, no recovery",1,0,4,1350,71,79,0,150,21,0,0,79,250
+frozen,-1,"Fly A2 naive, no recovery",1,0,5,1350,71,79,0,150,21,0,0,88,241
+frozen,-1,"Fly A2 naive, no recovery",1,1,2,1370,57,92,0,137,43,0,0,0,301
+frozen,-1,"Fly A2 naive, no recovery",1,1,3,1370,57,92,0,151,29,0,0,0,301
+frozen,-1,"Fly A2 naive, no recovery",1,1,4,1370,57,92,0,153,27,0,0,72,229
+frozen,-1,"Fly A2 naive, no recovery",1,1,5,1370,57,92,0,153,27,0,0,76,225
+frozen,-1,Fly A3 naive + recovery,1,0,2,1346,75,79,0,136,35,0,0,0,329
+frozen,-1,Fly A3 naive + recovery,1,0,3,1318,94,77,11,118,53,0,0,0,329
+frozen,-1,Fly A3 naive + recovery,1,0,4,1228,170,75,27,108,63,0,0,79,250
+frozen,-1,Fly A3 naive + recovery,1,0,5,1048,343,74,35,80,91,0,0,88,241
+frozen,-1,Fly A3 naive + recovery,1,1,2,1358,69,92,0,137,43,0,0,0,301
+frozen,-1,Fly A3 naive + recovery,1,1,3,1319,102,90,8,106,74,0,0,0,301
+frozen,-1,Fly A3 naive + recovery,1,1,4,1237,169,85,28,101,79,0,0,72,229
+frozen,-1,Fly A3 naive + recovery,1,1,5,1077,315,85,42,76,104,0,0,76,225
+frozen,-1,Fly A4 gated + recovery,1,0,2,1307,114,79,0,0,171,0,0,0,329
+frozen,-1,Fly A4 gated + recovery,1,0,3,1192,164,66,78,2,169,0,0,0,329
+frozen,-1,Fly A4 gated + recovery,1,0,4,683,667,71,79,0,171,0,0,0,329
+frozen,-1,Fly A4 gated + recovery,1,0,5,281,987,153,79,0,171,0,0,0,329
+frozen,-1,Fly A4 gated + recovery,1,1,2,1309,118,92,0,0,180,0,0,0,301
+frozen,-1,Fly A4 gated + recovery,1,1,3,1170,202,59,88,11,169,0,0,0,301
+frozen,-1,Fly A4 gated + recovery,1,1,4,449,921,57,92,0,180,0,0,0,301
+frozen,-1,Fly A4 gated + recovery,1,1,5,302,970,155,92,0,180,0,0,0,301
+capped_gate,-1,Fly A4 gated + recovery,1,0,2,1305,116,79,0,0,171,0,0,0,329
+capped_gate,-1,Fly A4 gated + recovery,1,0,3,1192,162,68,78,2,169,0,0,0,329
+capped_gate,-1,Fly A4 gated + recovery,1,0,4,664,686,71,79,0,171,0,0,0,329
+capped_gate,-1,Fly A4 gated + recovery,1,0,5,287,979,155,79,0,171,0,0,0,329
+capped_gate,-1,Fly A4 gated + recovery,1,1,2,1309,118,92,0,0,180,0,0,0,301
+capped_gate,-1,Fly A4 gated + recovery,1,1,3,1170,202,59,88,11,169,0,0,0,301
+capped_gate,-1,Fly A4 gated + recovery,1,1,4,449,921,57,92,0,180,0,0,0,301
+capped_gate,-1,Fly A4 gated + recovery,1,1,5,302,970,155,92,0,180,0,0,0,301
+equal_quota,-1,Fly A4 gated + recovery,1,0,2,1305,116,79,0,0,171,0,0,0,329
+equal_quota,-1,Fly A4 gated + recovery,1,0,3,1203,159,67,71,14,157,0,0,0,329
+equal_quota,-1,Fly A4 gated + recovery,1,0,4,778,582,66,74,5,166,0,0,0,329
+equal_quota,-1,Fly A4 gated + recovery,1,0,5,572,714,140,74,5,166,0,0,1,328
+equal_quota,-1,Fly A4 gated + recovery,1,1,2,1311,116,92,0,0,180,0,0,0,301
+equal_quota,-1,Fly A4 gated + recovery,1,1,3,1193,182,59,85,13,167,0,0,0,301
+equal_quota,-1,Fly A4 gated + recovery,1,1,4,798,580,54,87,4,176,0,0,0,301
+equal_quota,-1,Fly A4 gated + recovery,1,1,5,572,717,143,87,5,175,0,0,0,301
+frozen,-1,Fly A5 gated + recovery + trusted buffer,1,0,2,1307,114,79,0,0,171,0,0,0,329
+frozen,-1,Fly A5 gated + recovery + trusted buffer,1,0,3,1200,156,66,78,2,169,0,0,0,329
+frozen,-1,Fly A5 gated + recovery + trusted buffer,1,0,4,715,641,66,78,2,169,0,0,0,329
+frozen,-1,Fly A5 gated + recovery + trusted buffer,1,0,5,715,561,146,78,2,169,0,0,0,329
+frozen,-1,Fly A5 gated + recovery + trusted buffer,1,1,2,1309,118,92,0,0,180,0,0,0,301
+frozen,-1,Fly A5 gated + recovery + trusted buffer,1,1,3,1170,202,59,88,11,169,0,0,0,301
+frozen,-1,Fly A5 gated + recovery + trusted buffer,1,1,4,460,912,59,88,11,169,0,0,0,301
+frozen,-1,Fly A5 gated + recovery + trusted buffer,1,1,5,460,814,157,88,11,169,0,0,0,301
+buffer,0,Fly A5 gated + recovery + trusted buffer,1,0,2,1307,114,79,0,0,171,0,0,0,329
+buffer,0,Fly A5 gated + recovery + trusted buffer,1,0,3,1192,164,66,78,2,169,0,0,0,329
+buffer,0,Fly A5 gated + recovery + trusted buffer,1,0,4,683,667,71,79,0,171,0,0,0,329
+buffer,0,Fly A5 gated + recovery + trusted buffer,1,0,5,281,987,153,79,0,171,0,0,0,329
+buffer,0,Fly A5 gated + recovery + trusted buffer,1,1,2,1309,118,92,0,0,180,0,0,0,301
+buffer,0,Fly A5 gated + recovery + trusted buffer,1,1,3,1170,202,59,88,11,169,0,0,0,301
+buffer,0,Fly A5 gated + recovery + trusted buffer,1,1,4,449,921,57,92,0,180,0,0,0,301
+buffer,0,Fly A5 gated + recovery + trusted buffer,1,1,5,302,970,155,92,0,180,0,0,0,301
+buffer,100,Fly A5 gated + recovery + trusted buffer,1,0,2,1307,114,79,0,0,171,0,0,0,329
+buffer,100,Fly A5 gated + recovery + trusted buffer,1,0,3,1199,157,66,78,2,169,0,0,0,329
+buffer,100,Fly A5 gated + recovery + trusted buffer,1,0,4,706,650,66,78,2,169,0,0,0,329
+buffer,100,Fly A5 gated + recovery + trusted buffer,1,0,5,668,602,152,78,2,169,0,0,0,329
+buffer,100,Fly A5 gated + recovery + trusted buffer,1,1,2,1309,118,92,0,0,180,0,0,0,301
+buffer,100,Fly A5 gated + recovery + trusted buffer,1,1,3,1170,202,59,88,11,169,0,0,0,301
+buffer,100,Fly A5 gated + recovery + trusted buffer,1,1,4,460,912,59,88,9,171,0,0,0,301
+buffer,100,Fly A5 gated + recovery + trusted buffer,1,1,5,453,821,157,88,9,171,0,0,0,301
+buffer,250,Fly A5 gated + recovery + trusted buffer,1,0,2,1307,114,79,0,0,171,0,0,0,329
+buffer,250,Fly A5 gated + recovery + trusted buffer,1,0,3,1200,156,66,78,2,169,0,0,0,329
+buffer,250,Fly A5 gated + recovery + trusted buffer,1,0,4,715,641,66,78,2,169,0,0,0,329
+buffer,250,Fly A5 gated + recovery + trusted buffer,1,0,5,715,561,146,78,2,169,0,0,0,329
+buffer,250,Fly A5 gated + recovery + trusted buffer,1,1,2,1309,118,92,0,0,180,0,0,0,301
+buffer,250,Fly A5 gated + recovery + trusted buffer,1,1,3,1170,202,59,88,11,169,0,0,0,301
+buffer,250,Fly A5 gated + recovery + trusted buffer,1,1,4,460,912,59,88,11,169,0,0,0,301
+buffer,250,Fly A5 gated + recovery + trusted buffer,1,1,5,460,814,157,88,11,169,0,0,0,301
+buffer,500,Fly A5 gated + recovery + trusted buffer,1,0,2,1307,114,79,0,0,171,0,0,0,329
+buffer,500,Fly A5 gated + recovery + trusted buffer,1,0,3,1200,156,66,78,2,169,0,0,0,329
+buffer,500,Fly A5 gated + recovery + trusted buffer,1,0,4,715,641,66,78,2,169,0,0,0,329
+buffer,500,Fly A5 gated + recovery + trusted buffer,1,0,5,715,561,146,78,2,169,0,0,0,329
+buffer,500,Fly A5 gated + recovery + trusted buffer,1,1,2,1309,118,92,0,0,180,0,0,0,301
+buffer,500,Fly A5 gated + recovery + trusted buffer,1,1,3,1170,202,59,88,11,169,0,0,0,301
+buffer,500,Fly A5 gated + recovery + trusted buffer,1,1,4,460,912,59,88,11,169,0,0,0,301
+buffer,500,Fly A5 gated + recovery + trusted buffer,1,1,5,460,814,157,88,11,169,0,0,0,301
+buffer,1000,Fly A5 gated + recovery + trusted buffer,1,0,2,1307,114,79,0,0,171,0,0,0,329
+buffer,1000,Fly A5 gated + recovery + trusted buffer,1,0,3,1200,156,66,78,2,169,0,0,0,329
+buffer,1000,Fly A5 gated + recovery + trusted buffer,1,0,4,715,641,66,78,2,169,0,0,0,329
+buffer,1000,Fly A5 gated + recovery + trusted buffer,1,0,5,715,561,146,78,2,169,0,0,0,329
+buffer,1000,Fly A5 gated + recovery + trusted buffer,1,1,2,1309,118,92,0,0,180,0,0,0,301
+buffer,1000,Fly A5 gated + recovery + trusted buffer,1,1,3,1170,202,59,88,11,169,0,0,0,301
+buffer,1000,Fly A5 gated + recovery + trusted buffer,1,1,4,460,912,59,88,11,169,0,0,0,301
+buffer,1000,Fly A5 gated + recovery + trusted buffer,1,1,5,460,814,157,88,11,169,0,0,0,301
+buffer,2000,Fly A5 gated + recovery + trusted buffer,1,0,2,1307,114,79,0,0,171,0,0,0,329
+buffer,2000,Fly A5 gated + recovery + trusted buffer,1,0,3,1200,156,66,78,2,169,0,0,0,329
+buffer,2000,Fly A5 gated + recovery + trusted buffer,1,0,4,715,641,66,78,2,169,0,0,0,329
+buffer,2000,Fly A5 gated + recovery + trusted buffer,1,0,5,715,561,146,78,2,169,0,0,0,329
+buffer,2000,Fly A5 gated + recovery + trusted buffer,1,1,2,1309,118,92,0,0,180,0,0,0,301
+buffer,2000,Fly A5 gated + recovery + trusted buffer,1,1,3,1170,202,59,88,11,169,0,0,0,301
+buffer,2000,Fly A5 gated + recovery + trusted buffer,1,1,4,460,912,59,88,11,169,0,0,0,301
+buffer,2000,Fly A5 gated + recovery + trusted buffer,1,1,5,460,814,157,88,11,169,0,0,0,301
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,1,0,2,1305,116,79,0,0,171,0,0,0,329
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,1,0,3,1198,156,68,78,2,169,0,0,0,329
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,1,0,4,694,660,68,78,2,169,0,0,0,329
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,1,0,5,694,582,146,78,2,169,0,0,0,329
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,1,1,2,1309,118,92,0,0,180,0,0,0,301
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,1,1,3,1170,202,59,88,11,169,0,0,0,301
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,1,1,4,460,912,59,88,11,169,0,0,0,301
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,1,1,5,460,814,157,88,11,169,0,0,0,301
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,1,0,2,1305,116,79,0,0,171,0,0,0,329
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,1,0,3,1207,155,67,71,14,157,0,0,0,329
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,1,0,4,799,565,63,73,7,164,0,0,0,329
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,1,0,5,729,563,135,73,7,164,0,0,1,328
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,1,1,2,1311,116,92,0,0,180,0,0,0,301
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,1,1,3,1194,181,59,85,13,167,0,0,0,301
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,1,1,4,805,573,56,85,9,171,0,0,0,301
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,1,1,5,714,575,145,85,10,170,0,0,0,301
+frozen,-1,Fly binary (A0),2,0,2,737,0,0,0,0,0,0,0,0,1263
+frozen,-1,Fly binary (A0),2,0,3,737,0,0,0,0,0,0,0,0,1263
+frozen,-1,Fly binary (A0),2,0,4,737,0,0,0,0,0,0,0,0,1263
+frozen,-1,Fly binary (A0),2,0,5,737,0,0,0,0,0,0,0,0,1263
+frozen,-1,Fly binary (A0),2,1,2,752,0,0,0,0,0,0,0,0,1248
+frozen,-1,Fly binary (A0),2,1,3,752,0,0,0,0,0,0,0,0,1248
+frozen,-1,Fly binary (A0),2,1,4,752,0,0,0,0,0,0,0,0,1248
+frozen,-1,Fly binary (A0),2,1,5,752,0,0,0,0,0,0,0,0,1248
+frozen,-1,Fly graded (A1),2,0,2,426,53,83,0,0,175,0,0,0,1263
+frozen,-1,Fly graded (A1),2,0,3,426,53,83,0,0,175,0,0,0,1263
+frozen,-1,Fly graded (A1),2,0,4,426,53,83,0,0,175,0,0,0,1263
+frozen,-1,Fly graded (A1),2,0,5,426,53,83,0,0,175,0,0,0,1263
+frozen,-1,Fly graded (A1),2,1,2,445,53,66,0,0,188,0,0,0,1248
+frozen,-1,Fly graded (A1),2,1,3,445,53,66,0,0,188,0,0,0,1248
+frozen,-1,Fly graded (A1),2,1,4,445,53,66,0,0,188,0,0,0,1248
+frozen,-1,Fly graded (A1),2,1,5,445,53,66,0,0,188,0,0,0,1248
+frozen,-1,"Fly A2 naive, no recovery",2,0,2,426,53,83,0,85,90,0,0,0,1263
+frozen,-1,"Fly A2 naive, no recovery",2,0,3,426,53,83,0,104,71,0,0,0,1263
+frozen,-1,"Fly A2 naive, no recovery",2,0,4,426,53,83,0,105,70,0,0,72,1191
+frozen,-1,"Fly A2 naive, no recovery",2,0,5,426,53,83,0,106,69,0,0,83,1180
+frozen,-1,"Fly A2 naive, no recovery",2,1,2,445,53,66,0,92,96,0,0,0,1248
+frozen,-1,"Fly A2 naive, no recovery",2,1,3,445,53,66,0,103,85,0,0,0,1248
+frozen,-1,"Fly A2 naive, no recovery",2,1,4,445,53,66,0,105,83,0,0,71,1177
+frozen,-1,"Fly A2 naive, no recovery",2,1,5,445,53,66,0,105,83,0,0,85,1163
+frozen,-1,Fly A3 naive + recovery,2,0,2,426,53,83,0,85,90,0,0,0,1263
+frozen,-1,Fly A3 naive + recovery,2,0,3,426,53,83,0,104,71,0,0,0,1263
+frozen,-1,Fly A3 naive + recovery,2,0,4,426,53,83,0,105,70,0,0,72,1191
+frozen,-1,Fly A3 naive + recovery,2,0,5,426,53,83,0,106,69,0,0,83,1180
+frozen,-1,Fly A3 naive + recovery,2,1,2,445,53,66,0,92,96,0,0,0,1248
+frozen,-1,Fly A3 naive + recovery,2,1,3,445,53,66,0,103,85,0,0,0,1248
+frozen,-1,Fly A3 naive + recovery,2,1,4,445,53,66,0,105,83,0,0,71,1177
+frozen,-1,Fly A3 naive + recovery,2,1,5,445,53,66,0,105,83,0,0,85,1163
+frozen,-1,Fly A4 gated + recovery,2,0,2,426,53,83,0,0,175,0,0,0,1263
+frozen,-1,Fly A4 gated + recovery,2,0,3,426,53,83,0,0,175,0,0,0,1263
+frozen,-1,Fly A4 gated + recovery,2,0,4,426,53,83,0,0,175,0,0,0,1263
+frozen,-1,Fly A4 gated + recovery,2,0,5,426,53,83,0,0,175,0,0,0,1263
+frozen,-1,Fly A4 gated + recovery,2,1,2,445,53,66,0,0,188,0,0,0,1248
+frozen,-1,Fly A4 gated + recovery,2,1,3,445,53,66,0,0,188,0,0,0,1248
+frozen,-1,Fly A4 gated + recovery,2,1,4,445,53,66,0,0,188,0,0,0,1248
+frozen,-1,Fly A4 gated + recovery,2,1,5,445,53,66,0,0,188,0,0,0,1248
+capped_gate,-1,Fly A4 gated + recovery,2,0,2,426,53,83,0,0,175,0,0,0,1263
+capped_gate,-1,Fly A4 gated + recovery,2,0,3,426,53,83,0,0,175,0,0,0,1263
+capped_gate,-1,Fly A4 gated + recovery,2,0,4,426,53,83,0,0,175,0,0,0,1263
+capped_gate,-1,Fly A4 gated + recovery,2,0,5,426,53,83,0,0,175,0,0,0,1263
+capped_gate,-1,Fly A4 gated + recovery,2,1,2,445,53,66,0,0,188,0,0,0,1248
+capped_gate,-1,Fly A4 gated + recovery,2,1,3,445,53,66,0,0,188,0,0,0,1248
+capped_gate,-1,Fly A4 gated + recovery,2,1,4,445,53,66,0,0,188,0,0,0,1248
+capped_gate,-1,Fly A4 gated + recovery,2,1,5,445,53,66,0,0,188,0,0,0,1248
+equal_quota,-1,Fly A4 gated + recovery,2,0,2,426,53,83,0,17,158,0,0,0,1263
+equal_quota,-1,Fly A4 gated + recovery,2,0,3,426,53,83,0,23,152,0,0,0,1263
+equal_quota,-1,Fly A4 gated + recovery,2,0,4,426,53,83,0,26,149,0,0,0,1263
+equal_quota,-1,Fly A4 gated + recovery,2,0,5,426,53,83,0,26,149,0,0,4,1259
+equal_quota,-1,Fly A4 gated + recovery,2,1,2,445,53,66,0,16,172,0,0,0,1248
+equal_quota,-1,Fly A4 gated + recovery,2,1,3,445,53,66,0,22,166,0,0,0,1248
+equal_quota,-1,Fly A4 gated + recovery,2,1,4,445,53,66,0,31,157,0,0,0,1248
+equal_quota,-1,Fly A4 gated + recovery,2,1,5,445,53,66,0,32,156,0,0,1,1247
+frozen,-1,Fly A5 gated + recovery + trusted buffer,2,0,2,426,53,83,0,0,175,0,0,0,1263
+frozen,-1,Fly A5 gated + recovery + trusted buffer,2,0,3,426,53,83,0,0,175,0,0,0,1263
+frozen,-1,Fly A5 gated + recovery + trusted buffer,2,0,4,426,53,83,0,0,175,0,0,0,1263
+frozen,-1,Fly A5 gated + recovery + trusted buffer,2,0,5,426,53,83,0,0,175,0,0,0,1263
+frozen,-1,Fly A5 gated + recovery + trusted buffer,2,1,2,445,53,66,0,0,188,0,0,0,1248
+frozen,-1,Fly A5 gated + recovery + trusted buffer,2,1,3,445,53,66,0,0,188,0,0,0,1248
+frozen,-1,Fly A5 gated + recovery + trusted buffer,2,1,4,445,53,66,0,0,188,0,0,0,1248
+frozen,-1,Fly A5 gated + recovery + trusted buffer,2,1,5,445,53,66,0,0,188,0,0,0,1248
+buffer,0,Fly A5 gated + recovery + trusted buffer,2,0,2,426,53,83,0,0,175,0,0,0,1263
+buffer,0,Fly A5 gated + recovery + trusted buffer,2,0,3,426,53,83,0,0,175,0,0,0,1263
+buffer,0,Fly A5 gated + recovery + trusted buffer,2,0,4,426,53,83,0,0,175,0,0,0,1263
+buffer,0,Fly A5 gated + recovery + trusted buffer,2,0,5,426,53,83,0,0,175,0,0,0,1263
+buffer,0,Fly A5 gated + recovery + trusted buffer,2,1,2,445,53,66,0,0,188,0,0,0,1248
+buffer,0,Fly A5 gated + recovery + trusted buffer,2,1,3,445,53,66,0,0,188,0,0,0,1248
+buffer,0,Fly A5 gated + recovery + trusted buffer,2,1,4,445,53,66,0,0,188,0,0,0,1248
+buffer,0,Fly A5 gated + recovery + trusted buffer,2,1,5,445,53,66,0,0,188,0,0,0,1248
+buffer,100,Fly A5 gated + recovery + trusted buffer,2,0,2,426,53,83,0,0,175,0,0,0,1263
+buffer,100,Fly A5 gated + recovery + trusted buffer,2,0,3,426,53,83,0,0,175,0,0,0,1263
+buffer,100,Fly A5 gated + recovery + trusted buffer,2,0,4,426,53,83,0,0,175,0,0,0,1263
+buffer,100,Fly A5 gated + recovery + trusted buffer,2,0,5,426,53,83,0,0,175,0,0,0,1263
+buffer,100,Fly A5 gated + recovery + trusted buffer,2,1,2,445,53,66,0,0,188,0,0,0,1248
+buffer,100,Fly A5 gated + recovery + trusted buffer,2,1,3,445,53,66,0,0,188,0,0,0,1248
+buffer,100,Fly A5 gated + recovery + trusted buffer,2,1,4,445,53,66,0,0,188,0,0,0,1248
+buffer,100,Fly A5 gated + recovery + trusted buffer,2,1,5,445,53,66,0,0,188,0,0,0,1248
+buffer,250,Fly A5 gated + recovery + trusted buffer,2,0,2,426,53,83,0,0,175,0,0,0,1263
+buffer,250,Fly A5 gated + recovery + trusted buffer,2,0,3,426,53,83,0,0,175,0,0,0,1263
+buffer,250,Fly A5 gated + recovery + trusted buffer,2,0,4,426,53,83,0,0,175,0,0,0,1263
+buffer,250,Fly A5 gated + recovery + trusted buffer,2,0,5,426,53,83,0,0,175,0,0,0,1263
+buffer,250,Fly A5 gated + recovery + trusted buffer,2,1,2,445,53,66,0,0,188,0,0,0,1248
+buffer,250,Fly A5 gated + recovery + trusted buffer,2,1,3,445,53,66,0,0,188,0,0,0,1248
+buffer,250,Fly A5 gated + recovery + trusted buffer,2,1,4,445,53,66,0,0,188,0,0,0,1248
+buffer,250,Fly A5 gated + recovery + trusted buffer,2,1,5,445,53,66,0,0,188,0,0,0,1248
+buffer,500,Fly A5 gated + recovery + trusted buffer,2,0,2,426,53,83,0,0,175,0,0,0,1263
+buffer,500,Fly A5 gated + recovery + trusted buffer,2,0,3,426,53,83,0,0,175,0,0,0,1263
+buffer,500,Fly A5 gated + recovery + trusted buffer,2,0,4,426,53,83,0,0,175,0,0,0,1263
+buffer,500,Fly A5 gated + recovery + trusted buffer,2,0,5,426,53,83,0,0,175,0,0,0,1263
+buffer,500,Fly A5 gated + recovery + trusted buffer,2,1,2,445,53,66,0,0,188,0,0,0,1248
+buffer,500,Fly A5 gated + recovery + trusted buffer,2,1,3,445,53,66,0,0,188,0,0,0,1248
+buffer,500,Fly A5 gated + recovery + trusted buffer,2,1,4,445,53,66,0,0,188,0,0,0,1248
+buffer,500,Fly A5 gated + recovery + trusted buffer,2,1,5,445,53,66,0,0,188,0,0,0,1248
+buffer,1000,Fly A5 gated + recovery + trusted buffer,2,0,2,426,53,83,0,0,175,0,0,0,1263
+buffer,1000,Fly A5 gated + recovery + trusted buffer,2,0,3,426,53,83,0,0,175,0,0,0,1263
+buffer,1000,Fly A5 gated + recovery + trusted buffer,2,0,4,426,53,83,0,0,175,0,0,0,1263
+buffer,1000,Fly A5 gated + recovery + trusted buffer,2,0,5,426,53,83,0,0,175,0,0,0,1263
+buffer,1000,Fly A5 gated + recovery + trusted buffer,2,1,2,445,53,66,0,0,188,0,0,0,1248
+buffer,1000,Fly A5 gated + recovery + trusted buffer,2,1,3,445,53,66,0,0,188,0,0,0,1248
+buffer,1000,Fly A5 gated + recovery + trusted buffer,2,1,4,445,53,66,0,0,188,0,0,0,1248
+buffer,1000,Fly A5 gated + recovery + trusted buffer,2,1,5,445,53,66,0,0,188,0,0,0,1248
+buffer,2000,Fly A5 gated + recovery + trusted buffer,2,0,2,426,53,83,0,0,175,0,0,0,1263
+buffer,2000,Fly A5 gated + recovery + trusted buffer,2,0,3,426,53,83,0,0,175,0,0,0,1263
+buffer,2000,Fly A5 gated + recovery + trusted buffer,2,0,4,426,53,83,0,0,175,0,0,0,1263
+buffer,2000,Fly A5 gated + recovery + trusted buffer,2,0,5,426,53,83,0,0,175,0,0,0,1263
+buffer,2000,Fly A5 gated + recovery + trusted buffer,2,1,2,445,53,66,0,0,188,0,0,0,1248
+buffer,2000,Fly A5 gated + recovery + trusted buffer,2,1,3,445,53,66,0,0,188,0,0,0,1248
+buffer,2000,Fly A5 gated + recovery + trusted buffer,2,1,4,445,53,66,0,0,188,0,0,0,1248
+buffer,2000,Fly A5 gated + recovery + trusted buffer,2,1,5,445,53,66,0,0,188,0,0,0,1248
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,2,0,2,426,53,83,0,0,175,0,0,0,1263
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,2,0,3,426,53,83,0,0,175,0,0,0,1263
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,2,0,4,426,53,83,0,0,175,0,0,0,1263
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,2,0,5,426,53,83,0,0,175,0,0,0,1263
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,2,1,2,445,53,66,0,0,188,0,0,0,1248
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,2,1,3,445,53,66,0,0,188,0,0,0,1248
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,2,1,4,445,53,66,0,0,188,0,0,0,1248
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,2,1,5,445,53,66,0,0,188,0,0,0,1248
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,2,0,2,426,53,83,0,17,158,0,0,0,1263
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,2,0,3,426,53,83,0,23,152,0,0,0,1263
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,2,0,4,426,53,83,0,26,149,0,0,0,1263
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,2,0,5,426,53,83,0,26,149,0,0,4,1259
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,2,1,2,445,53,66,0,16,172,0,0,0,1248
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,2,1,3,445,53,66,0,22,166,0,0,0,1248
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,2,1,4,445,53,66,0,31,157,0,0,0,1248
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,2,1,5,445,53,66,0,32,156,0,0,1,1247
+frozen,-1,Fly binary (A0),3,0,2,612,0,0,0,0,0,0,0,0,1388
+frozen,-1,Fly binary (A0),3,0,3,612,0,0,0,0,0,0,0,0,1388
+frozen,-1,Fly binary (A0),3,0,4,612,0,0,0,0,0,0,0,0,1388
+frozen,-1,Fly binary (A0),3,0,5,612,0,0,0,0,0,0,0,0,1388
+frozen,-1,Fly binary (A0),3,1,2,659,0,0,0,0,0,0,0,0,1341
+frozen,-1,Fly binary (A0),3,1,3,659,0,0,0,0,0,0,0,0,1341
+frozen,-1,Fly binary (A0),3,1,4,659,0,0,0,0,0,0,0,0,1341
+frozen,-1,Fly binary (A0),3,1,5,659,0,0,0,0,0,0,0,0,1341
+frozen,-1,Fly graded (A1),3,0,2,0,0,2,16,7,22,32,83,99,1739
+frozen,-1,Fly graded (A1),3,0,3,0,0,2,16,7,22,32,83,99,1739
+frozen,-1,Fly graded (A1),3,0,4,0,0,2,16,7,22,32,83,99,1739
+frozen,-1,Fly graded (A1),3,0,5,0,0,2,16,7,22,32,83,99,1739
+frozen,-1,Fly graded (A1),3,1,2,0,0,0,16,13,16,40,71,101,1743
+frozen,-1,Fly graded (A1),3,1,3,0,0,0,16,13,16,40,71,101,1743
+frozen,-1,Fly graded (A1),3,1,4,0,0,0,16,13,16,40,71,101,1743
+frozen,-1,Fly graded (A1),3,1,5,0,0,0,16,13,16,40,71,101,1743
+frozen,-1,"Fly A2 naive, no recovery",3,0,2,133,84,105,201,28,44,62,42,144,1157
+frozen,-1,"Fly A2 naive, no recovery",3,0,3,247,179,94,140,31,47,58,36,138,1030
+frozen,-1,"Fly A2 naive, no recovery",3,0,4,332,141,90,136,33,47,64,35,135,987
+frozen,-1,"Fly A2 naive, no recovery",3,0,5,349,132,84,134,34,47,63,35,135,987
+frozen,-1,"Fly A2 naive, no recovery",3,1,2,132,75,107,216,50,51,70,31,137,1131
+frozen,-1,"Fly A2 naive, no recovery",3,1,3,251,202,80,143,55,57,65,26,141,980
+frozen,-1,"Fly A2 naive, no recovery",3,1,4,355,140,79,132,53,55,67,24,131,964
+frozen,-1,"Fly A2 naive, no recovery",3,1,5,373,131,77,130,53,55,64,24,132,961
+frozen,-1,Fly A3 naive + recovery,3,0,2,133,84,99,204,30,41,63,45,144,1157
+frozen,-1,Fly A3 naive + recovery,3,0,3,233,179,90,147,41,41,58,43,138,1030
+frozen,-1,Fly A3 naive + recovery,3,0,4,285,158,88,151,44,42,63,37,145,987
+frozen,-1,Fly A3 naive + recovery,3,0,5,236,194,66,135,92,40,67,38,145,987
+frozen,-1,Fly A3 naive + recovery,3,1,2,132,72,107,218,46,51,71,35,137,1131
+frozen,-1,Fly A3 naive + recovery,3,1,3,238,205,77,148,48,64,68,31,141,980
+frozen,-1,Fly A3 naive + recovery,3,1,4,298,157,91,146,41,65,74,32,132,964
+frozen,-1,Fly A3 naive + recovery,3,1,5,252,180,91,128,83,63,77,32,133,961
+frozen,-1,Fly A4 gated + recovery,3,0,2,127,65,71,63,22,33,23,43,49,1504
+frozen,-1,Fly A4 gated + recovery,3,0,3,173,76,56,82,23,35,36,38,55,1426
+frozen,-1,Fly A4 gated + recovery,3,0,4,179,88,52,86,27,35,39,25,67,1402
+frozen,-1,Fly A4 gated + recovery,3,0,5,157,110,60,75,40,31,47,26,71,1383
+frozen,-1,Fly A4 gated + recovery,3,1,2,106,48,61,59,28,42,42,42,49,1523
+frozen,-1,Fly A4 gated + recovery,3,1,3,129,67,51,70,33,41,57,41,57,1454
+frozen,-1,Fly A4 gated + recovery,3,1,4,151,82,50,69,27,49,62,38,73,1399
+frozen,-1,Fly A4 gated + recovery,3,1,5,153,93,59,71,37,40,66,37,79,1365
+capped_gate,-1,Fly A4 gated + recovery,3,0,2,74,46,49,57,22,38,37,51,56,1570
+capped_gate,-1,Fly A4 gated + recovery,3,0,3,75,45,61,82,27,34,49,50,71,1506
+capped_gate,-1,Fly A4 gated + recovery,3,0,4,76,45,45,94,38,33,47,35,92,1495
+capped_gate,-1,Fly A4 gated + recovery,3,0,5,64,65,45,86,48,28,58,41,84,1481
+capped_gate,-1,Fly A4 gated + recovery,3,1,2,68,48,45,39,32,48,45,49,58,1568
+capped_gate,-1,Fly A4 gated + recovery,3,1,3,69,37,54,59,33,45,63,49,67,1524
+capped_gate,-1,Fly A4 gated + recovery,3,1,4,56,33,56,63,29,51,59,46,83,1524
+capped_gate,-1,Fly A4 gated + recovery,3,1,5,25,51,48,71,38,42,72,46,83,1524
+equal_quota,-1,Fly A4 gated + recovery,3,0,2,74,46,49,57,22,38,37,51,56,1570
+equal_quota,-1,Fly A4 gated + recovery,3,0,3,75,45,61,82,27,34,49,50,71,1506
+equal_quota,-1,Fly A4 gated + recovery,3,0,4,85,56,55,87,35,34,42,37,94,1475
+equal_quota,-1,Fly A4 gated + recovery,3,0,5,90,77,41,78,44,26,51,42,90,1461
+equal_quota,-1,Fly A4 gated + recovery,3,1,2,68,48,45,39,32,48,45,49,58,1568
+equal_quota,-1,Fly A4 gated + recovery,3,1,3,69,37,54,59,33,45,63,49,67,1524
+equal_quota,-1,Fly A4 gated + recovery,3,1,4,80,50,64,64,30,49,62,35,75,1491
+equal_quota,-1,Fly A4 gated + recovery,3,1,5,70,59,52,70,39,48,67,34,74,1487
+frozen,-1,Fly A5 gated + recovery + trusted buffer,3,0,2,127,65,71,63,22,33,23,43,49,1504
+frozen,-1,Fly A5 gated + recovery + trusted buffer,3,0,3,185,67,55,81,22,35,36,38,55,1426
+frozen,-1,Fly A5 gated + recovery + trusted buffer,3,0,4,207,70,48,85,22,35,39,25,67,1402
+frozen,-1,Fly A5 gated + recovery + trusted buffer,3,0,5,227,64,50,70,32,32,45,26,71,1383
+frozen,-1,Fly A5 gated + recovery + trusted buffer,3,1,2,106,48,61,59,28,42,42,42,49,1523
+frozen,-1,Fly A5 gated + recovery + trusted buffer,3,1,3,135,62,50,70,33,41,57,41,57,1454
+frozen,-1,Fly A5 gated + recovery + trusted buffer,3,1,4,167,74,46,67,27,48,61,38,73,1399
+frozen,-1,Fly A5 gated + recovery + trusted buffer,3,1,5,199,63,48,71,34,39,65,37,79,1365
+buffer,0,Fly A5 gated + recovery + trusted buffer,3,0,2,127,65,71,63,22,33,23,43,49,1504
+buffer,0,Fly A5 gated + recovery + trusted buffer,3,0,3,173,76,56,82,23,35,36,38,55,1426
+buffer,0,Fly A5 gated + recovery + trusted buffer,3,0,4,179,88,52,86,27,35,39,25,67,1402
+buffer,0,Fly A5 gated + recovery + trusted buffer,3,0,5,157,110,60,75,40,31,47,26,71,1383
+buffer,0,Fly A5 gated + recovery + trusted buffer,3,1,2,106,48,61,59,28,42,42,42,49,1523
+buffer,0,Fly A5 gated + recovery + trusted buffer,3,1,3,129,67,51,70,33,41,57,41,57,1454
+buffer,0,Fly A5 gated + recovery + trusted buffer,3,1,4,151,82,50,69,27,49,62,38,73,1399
+buffer,0,Fly A5 gated + recovery + trusted buffer,3,1,5,153,93,59,71,37,40,66,37,79,1365
+buffer,100,Fly A5 gated + recovery + trusted buffer,3,0,2,127,65,71,63,22,33,23,43,49,1504
+buffer,100,Fly A5 gated + recovery + trusted buffer,3,0,3,185,67,55,81,22,35,36,38,55,1426
+buffer,100,Fly A5 gated + recovery + trusted buffer,3,0,4,191,82,50,86,23,35,39,25,67,1402
+buffer,100,Fly A5 gated + recovery + trusted buffer,3,0,5,203,79,52,73,36,32,45,26,71,1383
+buffer,100,Fly A5 gated + recovery + trusted buffer,3,1,2,106,48,61,59,28,42,42,42,49,1523
+buffer,100,Fly A5 gated + recovery + trusted buffer,3,1,3,135,62,50,70,33,41,57,41,57,1454
+buffer,100,Fly A5 gated + recovery + trusted buffer,3,1,4,160,80,45,69,27,48,61,38,73,1399
+buffer,100,Fly A5 gated + recovery + trusted buffer,3,1,5,184,71,51,72,35,40,66,37,79,1365
+buffer,250,Fly A5 gated + recovery + trusted buffer,3,0,2,127,65,71,63,22,33,23,43,49,1504
+buffer,250,Fly A5 gated + recovery + trusted buffer,3,0,3,185,67,55,81,22,35,36,38,55,1426
+buffer,250,Fly A5 gated + recovery + trusted buffer,3,0,4,207,70,48,85,22,35,39,25,67,1402
+buffer,250,Fly A5 gated + recovery + trusted buffer,3,0,5,227,64,49,71,32,32,45,26,71,1383
+buffer,250,Fly A5 gated + recovery + trusted buffer,3,1,2,106,48,61,59,28,42,42,42,49,1523
+buffer,250,Fly A5 gated + recovery + trusted buffer,3,1,3,135,62,50,70,33,41,57,41,57,1454
+buffer,250,Fly A5 gated + recovery + trusted buffer,3,1,4,167,74,46,67,27,48,61,38,73,1399
+buffer,250,Fly A5 gated + recovery + trusted buffer,3,1,5,199,63,48,71,34,39,65,37,79,1365
+buffer,500,Fly A5 gated + recovery + trusted buffer,3,0,2,127,65,71,63,22,33,23,43,49,1504
+buffer,500,Fly A5 gated + recovery + trusted buffer,3,0,3,185,67,55,81,22,35,36,38,55,1426
+buffer,500,Fly A5 gated + recovery + trusted buffer,3,0,4,207,70,48,85,22,35,39,25,67,1402
+buffer,500,Fly A5 gated + recovery + trusted buffer,3,0,5,227,64,50,70,32,32,45,26,71,1383
+buffer,500,Fly A5 gated + recovery + trusted buffer,3,1,2,106,48,61,59,28,42,42,42,49,1523
+buffer,500,Fly A5 gated + recovery + trusted buffer,3,1,3,135,62,50,70,33,41,57,41,57,1454
+buffer,500,Fly A5 gated + recovery + trusted buffer,3,1,4,167,74,46,67,27,48,61,38,73,1399
+buffer,500,Fly A5 gated + recovery + trusted buffer,3,1,5,199,63,48,71,34,39,65,37,79,1365
+buffer,1000,Fly A5 gated + recovery + trusted buffer,3,0,2,127,65,71,63,22,33,23,43,49,1504
+buffer,1000,Fly A5 gated + recovery + trusted buffer,3,0,3,185,67,55,81,22,35,36,38,55,1426
+buffer,1000,Fly A5 gated + recovery + trusted buffer,3,0,4,207,70,48,85,22,35,39,25,67,1402
+buffer,1000,Fly A5 gated + recovery + trusted buffer,3,0,5,227,64,50,70,32,32,45,26,71,1383
+buffer,1000,Fly A5 gated + recovery + trusted buffer,3,1,2,106,48,61,59,28,42,42,42,49,1523
+buffer,1000,Fly A5 gated + recovery + trusted buffer,3,1,3,135,62,50,70,33,41,57,41,57,1454
+buffer,1000,Fly A5 gated + recovery + trusted buffer,3,1,4,167,74,46,67,27,48,61,38,73,1399
+buffer,1000,Fly A5 gated + recovery + trusted buffer,3,1,5,199,63,48,71,34,39,65,37,79,1365
+buffer,2000,Fly A5 gated + recovery + trusted buffer,3,0,2,127,65,71,63,22,33,23,43,49,1504
+buffer,2000,Fly A5 gated + recovery + trusted buffer,3,0,3,185,67,55,81,22,35,36,38,55,1426
+buffer,2000,Fly A5 gated + recovery + trusted buffer,3,0,4,207,70,48,85,22,35,39,25,67,1402
+buffer,2000,Fly A5 gated + recovery + trusted buffer,3,0,5,227,64,50,70,32,32,45,26,71,1383
+buffer,2000,Fly A5 gated + recovery + trusted buffer,3,1,2,106,48,61,59,28,42,42,42,49,1523
+buffer,2000,Fly A5 gated + recovery + trusted buffer,3,1,3,135,62,50,70,33,41,57,41,57,1454
+buffer,2000,Fly A5 gated + recovery + trusted buffer,3,1,4,167,74,46,67,27,48,61,38,73,1399
+buffer,2000,Fly A5 gated + recovery + trusted buffer,3,1,5,199,63,48,71,34,39,65,37,79,1365
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,3,0,2,74,46,49,57,22,38,37,51,56,1570
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,3,0,3,87,35,60,82,27,34,49,49,71,1506
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,3,0,4,99,30,43,93,34,33,47,34,92,1495
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,3,0,5,118,26,33,88,43,29,53,35,92,1483
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,3,1,2,68,48,45,39,32,48,45,49,58,1568
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,3,1,3,76,31,54,58,34,45,62,49,67,1524
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,3,1,4,76,20,55,58,32,49,57,46,83,1524
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,3,1,5,76,16,45,60,40,40,70,46,83,1524
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,3,0,2,74,46,49,57,22,38,37,51,56,1570
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,3,0,3,87,35,60,82,27,34,49,49,71,1506
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,3,0,4,108,41,53,86,31,34,42,36,94,1475
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,3,0,5,144,42,34,76,36,26,50,41,90,1461
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,3,1,2,68,48,45,39,32,48,45,49,58,1568
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,3,1,3,76,31,54,58,34,45,62,49,67,1524
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,3,1,4,96,41,62,60,33,47,60,35,75,1491
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,3,1,5,116,28,49,60,41,46,65,34,74,1487
+frozen,-1,Fly binary (A0),4,0,2,782,0,0,0,0,0,0,0,0,1218
+frozen,-1,Fly binary (A0),4,0,3,782,0,0,0,0,0,0,0,0,1218
+frozen,-1,Fly binary (A0),4,0,4,782,0,0,0,0,0,0,0,0,1218
+frozen,-1,Fly binary (A0),4,0,5,782,0,0,0,0,0,0,0,0,1218
+frozen,-1,Fly binary (A0),4,1,2,808,0,0,0,0,0,0,0,0,1192
+frozen,-1,Fly binary (A0),4,1,3,808,0,0,0,0,0,0,0,0,1192
+frozen,-1,Fly binary (A0),4,1,4,808,0,0,0,0,0,0,0,0,1192
+frozen,-1,Fly binary (A0),4,1,5,808,0,0,0,0,0,0,0,0,1192
+frozen,-1,Fly graded (A1),4,0,2,457,53,95,0,0,177,0,0,0,1218
+frozen,-1,Fly graded (A1),4,0,3,457,53,95,0,0,177,0,0,0,1218
+frozen,-1,Fly graded (A1),4,0,4,457,53,95,0,0,177,0,0,0,1218
+frozen,-1,Fly graded (A1),4,0,5,457,53,95,0,0,177,0,0,0,1218
+frozen,-1,Fly graded (A1),4,1,2,485,57,66,0,0,200,0,0,0,1192
+frozen,-1,Fly graded (A1),4,1,3,485,57,66,0,0,200,0,0,0,1192
+frozen,-1,Fly graded (A1),4,1,4,485,57,66,0,0,200,0,0,0,1192
+frozen,-1,Fly graded (A1),4,1,5,485,57,66,0,0,200,0,0,0,1192
+frozen,-1,"Fly A2 naive, no recovery",4,0,2,475,57,91,0,84,91,0,0,0,1202
+frozen,-1,"Fly A2 naive, no recovery",4,0,3,475,57,91,0,103,72,0,0,0,1202
+frozen,-1,"Fly A2 naive, no recovery",4,0,4,475,57,91,0,106,69,0,0,58,1144
+frozen,-1,"Fly A2 naive, no recovery",4,0,5,475,57,91,0,106,69,0,0,77,1125
+frozen,-1,"Fly A2 naive, no recovery",4,1,2,463,64,97,0,110,102,0,0,0,1164
+frozen,-1,"Fly A2 naive, no recovery",4,1,3,463,64,97,0,126,86,0,0,0,1164
+frozen,-1,"Fly A2 naive, no recovery",4,1,4,463,64,97,0,130,82,0,0,71,1093
+frozen,-1,"Fly A2 naive, no recovery",4,1,5,463,64,97,0,130,82,0,0,88,1076
+frozen,-1,Fly A3 naive + recovery,4,0,2,455,77,91,0,84,91,0,0,0,1202
+frozen,-1,Fly A3 naive + recovery,4,0,3,414,105,67,37,63,112,0,0,0,1202
+frozen,-1,Fly A3 naive + recovery,4,0,4,321,184,56,62,52,123,0,0,58,1144
+frozen,-1,Fly A3 naive + recovery,4,0,5,229,244,77,73,30,145,0,0,77,1125
+frozen,-1,Fly A3 naive + recovery,4,1,2,448,79,97,0,110,102,0,0,0,1164
+frozen,-1,Fly A3 naive + recovery,4,1,3,414,94,85,31,76,136,0,0,0,1164
+frozen,-1,Fly A3 naive + recovery,4,1,4,332,162,76,54,67,145,0,0,71,1093
+frozen,-1,Fly A3 naive + recovery,4,1,5,255,219,78,72,44,168,0,0,88,1076
+frozen,-1,Fly A4 gated + recovery,4,0,2,426,106,91,0,4,171,0,0,0,1202
+frozen,-1,Fly A4 gated + recovery,4,0,3,345,139,54,85,2,173,0,0,0,1202
+frozen,-1,Fly A4 gated + recovery,4,0,4,149,327,56,91,1,174,0,0,0,1202
+frozen,-1,Fly A4 gated + recovery,4,0,5,48,356,128,91,0,175,0,0,0,1202
+frozen,-1,Fly A4 gated + recovery,4,1,2,435,92,97,0,11,201,0,0,0,1164
+frozen,-1,Fly A4 gated + recovery,4,1,3,375,106,63,80,9,203,0,0,0,1164
+frozen,-1,Fly A4 gated + recovery,4,1,4,190,278,62,94,3,209,0,0,0,1164
+frozen,-1,Fly A4 gated + recovery,4,1,5,102,321,105,96,1,211,0,0,0,1164
+capped_gate,-1,Fly A4 gated + recovery,4,0,2,426,106,91,0,4,171,0,0,0,1202
+capped_gate,-1,Fly A4 gated + recovery,4,0,3,345,139,54,85,2,173,0,0,0,1202
+capped_gate,-1,Fly A4 gated + recovery,4,0,4,149,327,56,91,1,174,0,0,0,1202
+capped_gate,-1,Fly A4 gated + recovery,4,0,5,48,356,128,91,0,175,0,0,0,1202
+capped_gate,-1,Fly A4 gated + recovery,4,1,2,429,98,97,0,0,212,0,0,0,1164
+capped_gate,-1,Fly A4 gated + recovery,4,1,3,367,103,65,89,9,203,0,0,0,1164
+capped_gate,-1,Fly A4 gated + recovery,4,1,4,162,303,63,96,0,212,0,0,0,1164
+capped_gate,-1,Fly A4 gated + recovery,4,1,5,109,307,112,96,2,210,0,0,0,1164
+equal_quota,-1,Fly A4 gated + recovery,4,0,2,428,104,91,0,7,168,0,0,0,1202
+equal_quota,-1,Fly A4 gated + recovery,4,0,3,360,128,55,80,10,165,0,0,0,1202
+equal_quota,-1,Fly A4 gated + recovery,4,0,4,191,293,49,90,5,170,0,0,0,1202
+equal_quota,-1,Fly A4 gated + recovery,4,0,5,110,311,113,89,5,170,0,0,1,1201
+equal_quota,-1,Fly A4 gated + recovery,4,1,2,429,98,97,0,0,212,0,0,0,1164
+equal_quota,-1,Fly A4 gated + recovery,4,1,3,367,103,65,89,9,203,0,0,0,1164
+equal_quota,-1,Fly A4 gated + recovery,4,1,4,174,297,57,96,3,209,0,0,0,1164
+equal_quota,-1,Fly A4 gated + recovery,4,1,5,121,296,111,96,5,207,0,0,2,1162
+frozen,-1,Fly A5 gated + recovery + trusted buffer,4,0,2,426,106,91,0,4,171,0,0,0,1202
+frozen,-1,Fly A5 gated + recovery + trusted buffer,4,0,3,346,138,54,85,2,173,0,0,0,1202
+frozen,-1,Fly A5 gated + recovery + trusted buffer,4,0,4,155,323,54,91,2,173,0,0,0,1202
+frozen,-1,Fly A5 gated + recovery + trusted buffer,4,0,5,83,323,126,91,2,173,0,0,0,1202
+frozen,-1,Fly A5 gated + recovery + trusted buffer,4,1,2,435,92,97,0,11,201,0,0,0,1164
+frozen,-1,Fly A5 gated + recovery + trusted buffer,4,1,3,378,103,63,80,9,203,0,0,0,1164
+frozen,-1,Fly A5 gated + recovery + trusted buffer,4,1,4,199,270,62,93,3,209,0,0,0,1164
+frozen,-1,Fly A5 gated + recovery + trusted buffer,4,1,5,165,261,105,93,3,209,0,0,0,1164
+buffer,0,Fly A5 gated + recovery + trusted buffer,4,0,2,426,106,91,0,4,171,0,0,0,1202
+buffer,0,Fly A5 gated + recovery + trusted buffer,4,0,3,345,139,54,85,2,173,0,0,0,1202
+buffer,0,Fly A5 gated + recovery + trusted buffer,4,0,4,149,327,56,91,1,174,0,0,0,1202
+buffer,0,Fly A5 gated + recovery + trusted buffer,4,0,5,48,356,128,91,0,175,0,0,0,1202
+buffer,0,Fly A5 gated + recovery + trusted buffer,4,1,2,435,92,97,0,11,201,0,0,0,1164
+buffer,0,Fly A5 gated + recovery + trusted buffer,4,1,3,375,106,63,80,9,203,0,0,0,1164
+buffer,0,Fly A5 gated + recovery + trusted buffer,4,1,4,190,278,62,94,3,209,0,0,0,1164
+buffer,0,Fly A5 gated + recovery + trusted buffer,4,1,5,102,321,105,96,1,211,0,0,0,1164
+buffer,100,Fly A5 gated + recovery + trusted buffer,4,0,2,426,106,91,0,4,171,0,0,0,1202
+buffer,100,Fly A5 gated + recovery + trusted buffer,4,0,3,346,138,54,85,2,173,0,0,0,1202
+buffer,100,Fly A5 gated + recovery + trusted buffer,4,0,4,155,323,54,91,2,173,0,0,0,1202
+buffer,100,Fly A5 gated + recovery + trusted buffer,4,0,5,83,323,126,91,2,173,0,0,0,1202
+buffer,100,Fly A5 gated + recovery + trusted buffer,4,1,2,435,92,97,0,11,201,0,0,0,1164
+buffer,100,Fly A5 gated + recovery + trusted buffer,4,1,3,378,103,63,80,9,203,0,0,0,1164
+buffer,100,Fly A5 gated + recovery + trusted buffer,4,1,4,197,272,62,93,3,209,0,0,0,1164
+buffer,100,Fly A5 gated + recovery + trusted buffer,4,1,5,162,264,105,93,3,209,0,0,0,1164
+buffer,250,Fly A5 gated + recovery + trusted buffer,4,0,2,426,106,91,0,4,171,0,0,0,1202
+buffer,250,Fly A5 gated + recovery + trusted buffer,4,0,3,346,138,54,85,2,173,0,0,0,1202
+buffer,250,Fly A5 gated + recovery + trusted buffer,4,0,4,155,323,54,91,2,173,0,0,0,1202
+buffer,250,Fly A5 gated + recovery + trusted buffer,4,0,5,83,323,126,91,2,173,0,0,0,1202
+buffer,250,Fly A5 gated + recovery + trusted buffer,4,1,2,435,92,97,0,11,201,0,0,0,1164
+buffer,250,Fly A5 gated + recovery + trusted buffer,4,1,3,378,103,63,80,9,203,0,0,0,1164
+buffer,250,Fly A5 gated + recovery + trusted buffer,4,1,4,199,270,62,93,3,209,0,0,0,1164
+buffer,250,Fly A5 gated + recovery + trusted buffer,4,1,5,165,261,105,93,3,209,0,0,0,1164
+buffer,500,Fly A5 gated + recovery + trusted buffer,4,0,2,426,106,91,0,4,171,0,0,0,1202
+buffer,500,Fly A5 gated + recovery + trusted buffer,4,0,3,346,138,54,85,2,173,0,0,0,1202
+buffer,500,Fly A5 gated + recovery + trusted buffer,4,0,4,155,323,54,91,2,173,0,0,0,1202
+buffer,500,Fly A5 gated + recovery + trusted buffer,4,0,5,83,323,126,91,2,173,0,0,0,1202
+buffer,500,Fly A5 gated + recovery + trusted buffer,4,1,2,435,92,97,0,11,201,0,0,0,1164
+buffer,500,Fly A5 gated + recovery + trusted buffer,4,1,3,378,103,63,80,9,203,0,0,0,1164
+buffer,500,Fly A5 gated + recovery + trusted buffer,4,1,4,199,270,62,93,3,209,0,0,0,1164
+buffer,500,Fly A5 gated + recovery + trusted buffer,4,1,5,165,261,105,93,3,209,0,0,0,1164
+buffer,1000,Fly A5 gated + recovery + trusted buffer,4,0,2,426,106,91,0,4,171,0,0,0,1202
+buffer,1000,Fly A5 gated + recovery + trusted buffer,4,0,3,346,138,54,85,2,173,0,0,0,1202
+buffer,1000,Fly A5 gated + recovery + trusted buffer,4,0,4,155,323,54,91,2,173,0,0,0,1202
+buffer,1000,Fly A5 gated + recovery + trusted buffer,4,0,5,83,323,126,91,2,173,0,0,0,1202
+buffer,1000,Fly A5 gated + recovery + trusted buffer,4,1,2,435,92,97,0,11,201,0,0,0,1164
+buffer,1000,Fly A5 gated + recovery + trusted buffer,4,1,3,378,103,63,80,9,203,0,0,0,1164
+buffer,1000,Fly A5 gated + recovery + trusted buffer,4,1,4,199,270,62,93,3,209,0,0,0,1164
+buffer,1000,Fly A5 gated + recovery + trusted buffer,4,1,5,165,261,105,93,3,209,0,0,0,1164
+buffer,2000,Fly A5 gated + recovery + trusted buffer,4,0,2,426,106,91,0,4,171,0,0,0,1202
+buffer,2000,Fly A5 gated + recovery + trusted buffer,4,0,3,346,138,54,85,2,173,0,0,0,1202
+buffer,2000,Fly A5 gated + recovery + trusted buffer,4,0,4,155,323,54,91,2,173,0,0,0,1202
+buffer,2000,Fly A5 gated + recovery + trusted buffer,4,0,5,83,323,126,91,2,173,0,0,0,1202
+buffer,2000,Fly A5 gated + recovery + trusted buffer,4,1,2,435,92,97,0,11,201,0,0,0,1164
+buffer,2000,Fly A5 gated + recovery + trusted buffer,4,1,3,378,103,63,80,9,203,0,0,0,1164
+buffer,2000,Fly A5 gated + recovery + trusted buffer,4,1,4,199,270,62,93,3,209,0,0,0,1164
+buffer,2000,Fly A5 gated + recovery + trusted buffer,4,1,5,165,261,105,93,3,209,0,0,0,1164
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,4,0,2,426,106,91,0,4,171,0,0,0,1202
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,4,0,3,346,138,54,85,2,173,0,0,0,1202
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,4,0,4,155,323,54,91,2,173,0,0,0,1202
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,4,0,5,83,323,126,91,2,173,0,0,0,1202
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,4,1,2,429,98,97,0,0,212,0,0,0,1164
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,4,1,3,369,101,65,89,9,203,0,0,0,1164
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,4,1,4,168,298,63,95,1,211,0,0,0,1164
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,4,1,5,161,256,112,95,3,209,0,0,0,1164
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,4,0,2,428,104,91,0,7,168,0,0,0,1202
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,4,0,3,361,127,55,80,10,165,0,0,0,1202
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,4,0,4,197,289,47,90,5,170,0,0,0,1202
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,4,0,5,144,279,111,89,7,168,0,0,1,1201
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,4,1,2,429,98,97,0,0,212,0,0,0,1164
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,4,1,3,369,101,65,89,9,203,0,0,0,1164
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,4,1,4,180,292,57,95,4,208,0,0,0,1164
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,4,1,5,172,246,111,95,6,206,0,0,2,1162
+frozen,-1,Fly binary (A0),5,0,2,696,0,0,0,0,0,0,0,0,1304
+frozen,-1,Fly binary (A0),5,0,3,696,0,0,0,0,0,0,0,0,1304
+frozen,-1,Fly binary (A0),5,0,4,696,0,0,0,0,0,0,0,0,1304
+frozen,-1,Fly binary (A0),5,0,5,696,0,0,0,0,0,0,0,0,1304
+frozen,-1,Fly binary (A0),5,1,2,727,0,0,0,0,0,0,0,0,1273
+frozen,-1,Fly binary (A0),5,1,3,727,0,0,0,0,0,0,0,0,1273
+frozen,-1,Fly binary (A0),5,1,4,727,0,0,0,0,0,0,0,0,1273
+frozen,-1,Fly binary (A0),5,1,5,727,0,0,0,0,0,0,0,0,1273
+frozen,-1,Fly graded (A1),5,0,2,421,53,60,0,0,162,0,0,0,1304
+frozen,-1,Fly graded (A1),5,0,3,421,53,60,0,0,162,0,0,0,1304
+frozen,-1,Fly graded (A1),5,0,4,421,53,60,0,0,162,0,0,0,1304
+frozen,-1,Fly graded (A1),5,0,5,421,53,60,0,0,162,0,0,0,1304
+frozen,-1,Fly graded (A1),5,1,2,442,44,59,0,0,182,0,0,0,1273
+frozen,-1,Fly graded (A1),5,1,3,442,44,59,0,0,182,0,0,0,1273
+frozen,-1,Fly graded (A1),5,1,4,442,44,59,0,0,182,0,0,0,1273
+frozen,-1,Fly graded (A1),5,1,5,442,44,59,0,0,182,0,0,0,1273
+frozen,-1,"Fly A2 naive, no recovery",5,0,2,421,53,60,0,93,69,0,0,0,1304
+frozen,-1,"Fly A2 naive, no recovery",5,0,3,421,53,60,0,102,60,0,0,0,1304
+frozen,-1,"Fly A2 naive, no recovery",5,0,4,421,53,60,0,103,59,0,0,74,1230
+frozen,-1,"Fly A2 naive, no recovery",5,0,5,421,53,60,0,103,59,0,0,97,1207
+frozen,-1,"Fly A2 naive, no recovery",5,1,2,442,44,59,0,82,100,0,0,0,1273
+frozen,-1,"Fly A2 naive, no recovery",5,1,3,442,44,59,0,96,86,0,0,0,1273
+frozen,-1,"Fly A2 naive, no recovery",5,1,4,442,44,59,0,97,85,0,0,79,1194
+frozen,-1,"Fly A2 naive, no recovery",5,1,5,442,44,59,0,97,85,0,0,97,1176
+frozen,-1,Fly A3 naive + recovery,5,0,2,410,64,60,0,93,69,0,0,0,1304
+frozen,-1,Fly A3 naive + recovery,5,0,3,379,78,58,19,61,101,0,0,0,1304
+frozen,-1,Fly A3 naive + recovery,5,0,4,321,126,57,30,57,105,0,0,74,1230
+frozen,-1,Fly A3 naive + recovery,5,0,5,227,208,60,39,33,129,0,0,97,1207
+frozen,-1,Fly A3 naive + recovery,5,1,2,437,49,59,0,82,100,0,0,0,1273
+frozen,-1,Fly A3 naive + recovery,5,1,3,403,73,49,20,59,123,0,0,0,1273
+frozen,-1,Fly A3 naive + recovery,5,1,4,346,116,46,37,52,130,0,0,79,1194
+frozen,-1,Fly A3 naive + recovery,5,1,5,241,206,55,43,30,152,0,0,97,1176
+frozen,-1,Fly A4 gated + recovery,5,0,2,392,82,60,0,4,158,0,0,0,1304
+frozen,-1,Fly A4 gated + recovery,5,0,3,324,109,50,51,4,158,0,0,0,1304
+frozen,-1,Fly A4 gated + recovery,5,0,4,143,281,51,59,2,160,0,0,0,1304
+frozen,-1,Fly A4 gated + recovery,5,0,5,48,331,95,60,0,162,0,0,0,1304
+frozen,-1,Fly A4 gated + recovery,5,1,2,429,57,59,0,13,169,0,0,0,1273
+frozen,-1,Fly A4 gated + recovery,5,1,3,356,99,39,51,3,179,0,0,0,1273
+frozen,-1,Fly A4 gated + recovery,5,1,4,206,239,42,58,3,179,0,0,0,1273
+frozen,-1,Fly A4 gated + recovery,5,1,5,116,293,80,56,1,181,0,0,1,1272
+capped_gate,-1,Fly A4 gated + recovery,5,0,2,392,82,60,0,4,158,0,0,0,1304
+capped_gate,-1,Fly A4 gated + recovery,5,0,3,324,109,50,51,4,158,0,0,0,1304
+capped_gate,-1,Fly A4 gated + recovery,5,0,4,143,281,51,59,2,160,0,0,0,1304
+capped_gate,-1,Fly A4 gated + recovery,5,0,5,48,331,95,60,0,162,0,0,0,1304
+capped_gate,-1,Fly A4 gated + recovery,5,1,2,428,58,59,0,6,176,0,0,0,1273
+capped_gate,-1,Fly A4 gated + recovery,5,1,3,354,97,41,53,4,178,0,0,0,1273
+capped_gate,-1,Fly A4 gated + recovery,5,1,4,197,248,41,59,2,180,0,0,0,1273
+capped_gate,-1,Fly A4 gated + recovery,5,1,5,116,292,81,56,1,181,0,0,0,1273
+equal_quota,-1,Fly A4 gated + recovery,5,0,2,395,79,60,0,6,156,0,0,0,1304
+equal_quota,-1,Fly A4 gated + recovery,5,0,3,338,99,50,47,6,156,0,0,0,1304
+equal_quota,-1,Fly A4 gated + recovery,5,0,4,181,249,50,54,4,158,0,0,0,1304
+equal_quota,-1,Fly A4 gated + recovery,5,0,5,106,286,87,55,2,160,0,0,4,1300
+equal_quota,-1,Fly A4 gated + recovery,5,1,2,428,58,59,0,6,176,0,0,0,1273
+equal_quota,-1,Fly A4 gated + recovery,5,1,3,355,97,40,53,4,178,0,0,0,1273
+equal_quota,-1,Fly A4 gated + recovery,5,1,4,218,232,40,55,3,179,0,0,0,1273
+equal_quota,-1,Fly A4 gated + recovery,5,1,5,123,289,78,55,1,181,0,0,3,1270
+frozen,-1,Fly A5 gated + recovery + trusted buffer,5,0,2,392,82,60,0,4,158,0,0,0,1304
+frozen,-1,Fly A5 gated + recovery + trusted buffer,5,0,3,325,108,50,51,4,158,0,0,0,1304
+frozen,-1,Fly A5 gated + recovery + trusted buffer,5,0,4,154,271,51,58,2,160,0,0,0,1304
+frozen,-1,Fly A5 gated + recovery + trusted buffer,5,0,5,96,284,96,58,1,161,0,0,0,1304
+frozen,-1,Fly A5 gated + recovery + trusted buffer,5,1,2,429,57,59,0,13,169,0,0,0,1273
+frozen,-1,Fly A5 gated + recovery + trusted buffer,5,1,3,356,99,39,51,3,179,0,0,0,1273
+frozen,-1,Fly A5 gated + recovery + trusted buffer,5,1,4,211,234,42,58,3,179,0,0,0,1273
+frozen,-1,Fly A5 gated + recovery + trusted buffer,5,1,5,140,269,80,56,2,180,0,0,1,1272
+buffer,0,Fly A5 gated + recovery + trusted buffer,5,0,2,392,82,60,0,4,158,0,0,0,1304
+buffer,0,Fly A5 gated + recovery + trusted buffer,5,0,3,324,109,50,51,4,158,0,0,0,1304
+buffer,0,Fly A5 gated + recovery + trusted buffer,5,0,4,143,281,51,59,2,160,0,0,0,1304
+buffer,0,Fly A5 gated + recovery + trusted buffer,5,0,5,48,331,95,60,0,162,0,0,0,1304
+buffer,0,Fly A5 gated + recovery + trusted buffer,5,1,2,429,57,59,0,13,169,0,0,0,1273
+buffer,0,Fly A5 gated + recovery + trusted buffer,5,1,3,356,99,39,51,3,179,0,0,0,1273
+buffer,0,Fly A5 gated + recovery + trusted buffer,5,1,4,206,239,42,58,3,179,0,0,0,1273
+buffer,0,Fly A5 gated + recovery + trusted buffer,5,1,5,116,293,80,56,1,181,0,0,1,1272
+buffer,100,Fly A5 gated + recovery + trusted buffer,5,0,2,392,82,60,0,4,158,0,0,0,1304
+buffer,100,Fly A5 gated + recovery + trusted buffer,5,0,3,325,108,50,51,4,158,0,0,0,1304
+buffer,100,Fly A5 gated + recovery + trusted buffer,5,0,4,154,271,51,58,2,160,0,0,0,1304
+buffer,100,Fly A5 gated + recovery + trusted buffer,5,0,5,96,284,96,58,1,161,0,0,0,1304
+buffer,100,Fly A5 gated + recovery + trusted buffer,5,1,2,429,57,59,0,13,169,0,0,0,1273
+buffer,100,Fly A5 gated + recovery + trusted buffer,5,1,3,356,99,39,51,3,179,0,0,0,1273
+buffer,100,Fly A5 gated + recovery + trusted buffer,5,1,4,211,234,42,58,3,179,0,0,0,1273
+buffer,100,Fly A5 gated + recovery + trusted buffer,5,1,5,140,269,80,56,2,180,0,0,1,1272
+buffer,250,Fly A5 gated + recovery + trusted buffer,5,0,2,392,82,60,0,4,158,0,0,0,1304
+buffer,250,Fly A5 gated + recovery + trusted buffer,5,0,3,325,108,50,51,4,158,0,0,0,1304
+buffer,250,Fly A5 gated + recovery + trusted buffer,5,0,4,154,271,51,58,2,160,0,0,0,1304
+buffer,250,Fly A5 gated + recovery + trusted buffer,5,0,5,96,284,96,58,1,161,0,0,0,1304
+buffer,250,Fly A5 gated + recovery + trusted buffer,5,1,2,429,57,59,0,13,169,0,0,0,1273
+buffer,250,Fly A5 gated + recovery + trusted buffer,5,1,3,356,99,39,51,3,179,0,0,0,1273
+buffer,250,Fly A5 gated + recovery + trusted buffer,5,1,4,211,234,42,58,3,179,0,0,0,1273
+buffer,250,Fly A5 gated + recovery + trusted buffer,5,1,5,140,269,80,56,2,180,0,0,1,1272
+buffer,500,Fly A5 gated + recovery + trusted buffer,5,0,2,392,82,60,0,4,158,0,0,0,1304
+buffer,500,Fly A5 gated + recovery + trusted buffer,5,0,3,325,108,50,51,4,158,0,0,0,1304
+buffer,500,Fly A5 gated + recovery + trusted buffer,5,0,4,154,271,51,58,2,160,0,0,0,1304
+buffer,500,Fly A5 gated + recovery + trusted buffer,5,0,5,96,284,96,58,1,161,0,0,0,1304
+buffer,500,Fly A5 gated + recovery + trusted buffer,5,1,2,429,57,59,0,13,169,0,0,0,1273
+buffer,500,Fly A5 gated + recovery + trusted buffer,5,1,3,356,99,39,51,3,179,0,0,0,1273
+buffer,500,Fly A5 gated + recovery + trusted buffer,5,1,4,211,234,42,58,3,179,0,0,0,1273
+buffer,500,Fly A5 gated + recovery + trusted buffer,5,1,5,140,269,80,56,2,180,0,0,1,1272
+buffer,1000,Fly A5 gated + recovery + trusted buffer,5,0,2,392,82,60,0,4,158,0,0,0,1304
+buffer,1000,Fly A5 gated + recovery + trusted buffer,5,0,3,325,108,50,51,4,158,0,0,0,1304
+buffer,1000,Fly A5 gated + recovery + trusted buffer,5,0,4,154,271,51,58,2,160,0,0,0,1304
+buffer,1000,Fly A5 gated + recovery + trusted buffer,5,0,5,96,284,96,58,1,161,0,0,0,1304
+buffer,1000,Fly A5 gated + recovery + trusted buffer,5,1,2,429,57,59,0,13,169,0,0,0,1273
+buffer,1000,Fly A5 gated + recovery + trusted buffer,5,1,3,356,99,39,51,3,179,0,0,0,1273
+buffer,1000,Fly A5 gated + recovery + trusted buffer,5,1,4,211,234,42,58,3,179,0,0,0,1273
+buffer,1000,Fly A5 gated + recovery + trusted buffer,5,1,5,140,269,80,56,2,180,0,0,1,1272
+buffer,2000,Fly A5 gated + recovery + trusted buffer,5,0,2,392,82,60,0,4,158,0,0,0,1304
+buffer,2000,Fly A5 gated + recovery + trusted buffer,5,0,3,325,108,50,51,4,158,0,0,0,1304
+buffer,2000,Fly A5 gated + recovery + trusted buffer,5,0,4,154,271,51,58,2,160,0,0,0,1304
+buffer,2000,Fly A5 gated + recovery + trusted buffer,5,0,5,96,284,96,58,1,161,0,0,0,1304
+buffer,2000,Fly A5 gated + recovery + trusted buffer,5,1,2,429,57,59,0,13,169,0,0,0,1273
+buffer,2000,Fly A5 gated + recovery + trusted buffer,5,1,3,356,99,39,51,3,179,0,0,0,1273
+buffer,2000,Fly A5 gated + recovery + trusted buffer,5,1,4,211,234,42,58,3,179,0,0,0,1273
+buffer,2000,Fly A5 gated + recovery + trusted buffer,5,1,5,140,269,80,56,2,180,0,0,1,1272
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,5,0,2,392,82,60,0,4,158,0,0,0,1304
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,5,0,3,325,108,50,51,4,158,0,0,0,1304
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,5,0,4,154,271,51,58,2,160,0,0,0,1304
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,5,0,5,96,284,96,58,1,161,0,0,0,1304
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,5,1,2,428,58,59,0,6,176,0,0,0,1273
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,5,1,3,354,97,41,53,4,178,0,0,0,1273
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,5,1,4,203,242,41,59,3,179,0,0,0,1273
+capped_gate,-1,Fly A5 gated + recovery + trusted buffer,5,1,5,140,268,81,56,2,180,0,0,0,1273
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,5,0,2,395,79,60,0,6,156,0,0,0,1304
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,5,0,3,339,98,50,47,6,156,0,0,0,1304
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,5,0,4,191,240,50,53,4,158,0,0,0,1304
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,5,0,5,150,243,88,53,3,159,0,0,4,1300
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,5,1,2,428,58,59,0,6,176,0,0,0,1273
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,5,1,3,355,97,40,53,4,178,0,0,0,1273
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,5,1,4,224,226,40,55,4,178,0,0,0,1273
+equal_quota,-1,Fly A5 gated + recovery + trusted buffer,5,1,5,147,265,78,55,2,180,0,0,3,1270

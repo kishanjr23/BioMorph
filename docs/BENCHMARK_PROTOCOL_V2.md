@@ -390,7 +390,9 @@ The audit-closure smoke run, `results/v2_dev/phase6_benchmark/smoke-audit-closur
 uses the same gas, seed and batches with all 23 detectors. See its `manifest.json` and `COMPLETE` marker
 for provenance. Its purpose is to verify the updated benchmark path before Phase 7 model selection.
 
-## 12. Deferred to Phase 9
+## 12. Phase 9 development sensitivity
+
+The [Phase 9 analysis](PHASE9_ANALYSIS.md) records this work and its development-only scope.
 
 - A logical-storage measure, and an accuracy-vs-memory sensitivity analysis: buffer ∈ {0, 100, 250, 500, 1000,
   2000} for every buffer model.

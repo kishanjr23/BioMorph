@@ -4,6 +4,32 @@ Newest first. Each entry records what was done, what was found, and what was dec
 
 ---
 
+## 2026-12-08 · Phase 9 inference and development sensitivity completed
+
+- Ran the prespecified 2,000-replicate paired analysis on the verified Phase 8 archive. The single
+  locked benchmark remained untouched. Independently checked all 258 contrast estimates, the F1/F2
+  Holm corrections, the claim flags and the source artifact hashes. All 403 regression tests passed.
+- None of the five primary comparisons supported A4 superiority and no formal false-alarm claim
+  passed. Against gated Mahalanobis, A4’s AUROC difference was −0.0482 (95% CI −0.0611 to −0.0354)
+  and balanced accuracy was 4.47 percentage points lower (95% CI 3.11 to 5.93 points lower).
+  The joint adjusted p-value for either direction was 0.0025. Mahalanobis had low-detection flags
+  for two outer gases, which blocked a formal reverse-superiority claim.
+- A4 versus A1 was inconclusive on both endpoints. The gated Euclidean kNN interaction favored
+  Euclidean kNN over A4 (joint Holm p = 0.0055). The matched A5 versus A4 difference was near zero.
+  Ammonia remained an operating-threshold failure for A4, with 34.2% detection.
+- The development audit verified 3,360 detector-batch records, six buffer capacities for nine
+  variants, common capped and equal-count admissions, logical storage and 640 weight histograms.
+  Equal 10% update quotas did not improve A4. Its mean compact logical footprint on development
+  data was 29.6 kB, with 1.06 MB of measured implementation state after the final batch.
+- V1 previously examined the locked batches. The development sensitivities used two seeds and
+  batches 2–5, as used for Phase 7 selection. Phase 10 can now use the frozen outputs for reporting.
+- Evidence: [analysis and methods](PHASE9_ANALYSIS.md),
+  [locked pairwise results](../results/v2_analysis/phase9_primary/contrasts.csv),
+  [diagnostics](../results/v2_analysis/phase9_review/a4_by_gas_and_batch.csv)
+  and [development sensitivity](../results/v2_dev/phase9_sensitivity/macro.csv).
+
+---
+
 ## 2026-12-08 · Phase 8 locked benchmark completed and verified
 
 - The user delegated review and authorized the local run in this chat. The preflight confirmed that the
