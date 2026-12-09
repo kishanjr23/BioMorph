@@ -1,56 +1,55 @@
-# Drosophila Mushroom-Body-Inspired Familiarity Detection Under E-Nose Drift
+# BioMorph V2 electronic nose novelty detection
 
-BT232TD Bioinspired Engineering. Status: **Week 5, statistical evaluation complete** (bootstrap CIs, paired tests, report figures). Week 6 (report, slides, demo, viva) is next.
+BT232TD Bioinspired Engineering. **Phase 10 reporting is complete.** BioMorph evaluates a fruit-fly-inspired familiarity memory against conventional detectors under long-term gas-sensor drift.
 
-## Setup (Windows, PowerShell)
+## Results
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt pytest
-```
+The locked benchmark used Batch 1 for fit and calibration, began adaptation at Batch 6, and evaluated batches 6–10 with five held-out gases, 20 seeds, and 23 detectors. V1 had already examined those batches. The verified archive and paired analysis record the completed run and its uncertainty.
 
-Dataset (UCI Gas Sensor Array Drift, DOI 10.24432/C5RP6W). Extract it into `data/raw/` so you get `data/raw/Dataset/batch1.dat` through `batch10.dat`:
+A4 recorded **0.547 AUROC** and **50.9% balanced accuracy**. Against gated Mahalanobis, the paired effects were **−0.0482 AUROC** (95% CI −0.0611 to −0.0354) and **−4.47 percentage points** balanced accuracy (95% CI −5.93 to −3.11). None of the five primary comparisons established an A4 advantage. The detection checks also ruled out a formal reverse-superiority claim for gated Mahalanobis. [Detector intervals](results/v2_analysis/phase9_primary/detectors.csv) · [Paired comparisons](results/v2_analysis/phase9_primary/contrasts.csv)
 
-```powershell
-curl.exe -L -o data\raw\drift.zip "https://archive.ics.uci.edu/static/public/224/gas+sensor+array+drift+dataset.zip"
-Expand-Archive data\raw\drift.zip -DestinationPath data\raw
-```
+On development batches 2–5, A4 used **29.6 kB** of compact logical model state under the documented accounting, versus **106.6 kB** for gated KC-NN. Their development balanced accuracies were **52.3%** and **66.6%**, respectively. Equal update quotas did not improve A4. [Development sensitivity](results/v2_dev/phase9_sensitivity/macro.csv) · [Methods and limitations](docs/PHASE9_ANALYSIS.md)
 
-## Run
+## Report and evidence
 
-```powershell
-.\.venv\Scripts\python.exe scripts\validate_data.py       # integrity checks + counts -> results/
-.\.venv\Scripts\python.exe -m pytest -q tests             # protocol, leakage, encoder, memory tests
-.\.venv\Scripts\python.exe scripts\encoder_diagnostics.py # KC encoder checks -> results/encoder_*
-.\.venv\Scripts\python.exe scripts\run_week4.py           # tuning + full benchmark -> results/benchmark_*
-.\.venv\Scripts\python.exe scripts\run_week5.py           # bootstrap CIs, paired tests, figures -> results/week5_*, results/figures/
-.\.venv\Scripts\streamlit.exe run app\streamlit_app.py    # dashboard at http://localhost:8501
-```
-
-Report (department Word format, built from the department's report template, then TOC/PDF via Microsoft Word):
-
-```powershell
-.\.venv\Scripts\python.exe report\build_report.py "<path to template .docx>" report\BT232TD_EL_Report.docx
-powershell -ExecutionPolicy Bypass -File report\finalize_word.ps1 report\BT232TD_EL_Report.docx
-```
-
-`scripts/run_baselines.py` is the older Week-2 run (untuned baselines only); `run_week4.py` supersedes it.
-
-## Layout
-
-| Path | Purpose |
+| Artifact | Contents |
 |---|---|
-| `src/flyodor/config.py` | Paths, dataset constants, protocol settings, seeds |
-| `src/flyodor/data.py` | Loader for `batchN.dat`, counts table, validation checks |
-| `src/flyodor/preprocess.py` | Standardizer fitted on Batch 1 only and then frozen |
-| `src/flyodor/protocol.py` | Chronological leave-one-gas-out split, leakage check, run/threshold logic |
-| `src/flyodor/baselines.py` | Mahalanobis, kNN (Euclidean / cosine), One-Class SVM, Isolation Forest, Random |
-| `src/flyodor/encoder.py` | Sparse random PN->KC projection + top-k winner-take-all (binary KC code) |
-| `src/flyodor/memory.py` | KC->MBON familiarity memory: w_j <- beta * w_j for active KCs |
-| `src/flyodor/flymodel.py` | Complete fly detector + ablations (no expansion, dense, no top-k, no plastic memory) |
-| `src/flyodor/registry.py` | All compared detectors, their grids, Batch-1-only tuning |
-| `src/flyodor/stats.py` | Weighted AUROC for bootstrapping, stratified resampling, Holm correction |
-| `src/flyodor/metrics.py` | Per-batch AUROC, AUPRC, familiar FPR, detection rate, Batch-1 reference |
-| `scripts/` | Week-by-week experiment scripts |
-| `tests/` | Protocol, leakage, encoder, memory and ablation tests |
-| `app/streamlit_app.py` | Dashboard: overview, data, drift, samples, encoder, familiarity demo, benchmark, ablations |
+| [Research report PDF](report/BioMorph_V2_Research_Report.pdf) · [Editable Word report](report/BioMorph_V2_Research_Report.docx) | Methods, findings, uncertainty, tradeoffs and source guide |
+| [Approved configuration](results/v2_report/config.json) · [Locked manifest](results/v2_report/manifest.json) | Frozen hash `0bed28c343b65f88` and recorded run provenance |
+| [Reporting snapshot](results/v2_report/) | Hash-checked locked macro, gas, batch and split tables used by the dashboard |
+| [Research log](docs/RESEARCH_LOG.md) · [Benchmark protocol](docs/BENCHMARK_PROTOCOL_V2.md) | Decisions and checks for Phases 1–10 |
+| [Historical V1 report](report/BT232TD_EL_Report.pdf) | Original departmental report |
+
+The reporting snapshot contains the exact published tables and original manifest. The **193 MB raw prediction archive** remains in the local checkout at `results/v2_locked/primary/`. Full replay and archive verification require that directory and the original files `data/raw/Dataset/batch1.dat` through `batch10.dat`. The report and default V2 dashboard use the smaller snapshot.
+
+## Setup and run locally
+
+Use Python 3.14 on Windows for the pinned environment. From the repository root in PowerShell:
+
+```powershell
+py -3.14 -m venv ..\biomorph-v2-env
+$BioMorphPython = '..\biomorph-v2-env\Scripts\python.exe'
+& $BioMorphPython -m pip install -r requirements-v2.txt
+$env:OPENBLAS_NUM_THREADS = '1'
+$env:OMP_NUM_THREADS = '1'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+& $BioMorphPython -B -m streamlit run app\streamlit_app.py
+```
+
+The default dashboard shows V2 locked results and development sensitivity. The V1 benchmark, ablations, statistics, and original demo remain available in the navigation.
+
+## Reproduce the reporting checks
+
+The locked benchmark was already executed once. The commands below work from its saved predictions. Use a fresh output directory for a second analysis.
+
+```powershell
+& $BioMorphPython -B scripts\analyze_benchmark_v2.py results\v2_locked\primary --verify-only
+& $BioMorphPython -B -m pytest -q -p no:cacheprovider
+& $BioMorphPython -B scripts\analyze_benchmark_v2.py results\v2_locked\primary --out results\v2_analysis\phase9_recheck
+& $BioMorphPython -B scripts\phase9_sensitivity.py --out results\v2_dev\phase9_sensitivity_recheck --workers 5
+& $BioMorphPython -B report\build_v2_report.py
+powershell -File report\export_v2_pdf.ps1
+& $BioMorphPython -B report\build_v2_report.py --package ..\BioMorph_V2_Reporting_Package.zip
+```
+
+The PDF export uses Microsoft Word on Windows. The repository stores the finished PDF and DOCX. Phase 7 tuning can be reproduced at commit `df02d13d`. The primary Phase 8 scoring command and the cold-start design are recorded in the [Phase 8 evaluation plan](docs/PHASE8_EVALUATION.md).

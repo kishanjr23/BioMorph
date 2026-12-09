@@ -4,6 +4,25 @@ Newest first. Each entry records what was done, what was found, and what was dec
 
 ---
 
+## 2026-12-09 · Phase 10 reporting and package completed
+
+- Published the four-page V2 report in Word and PDF, the V2 README, and the default V2 dashboard.
+  The report describes the Batch 1 fit and calibration and Batch 6 cold start of the completed
+  locked experiment. It presents the unsupported A4 advantage, uncertain comparisons, operating
+  threshold failures, and the development storage tradeoff.
+- Built the reporting snapshot from the exact locked manifest, frozen configuration, split receipts
+  and summary tables. Validated their SHA-256 digests and recomputed the five primary effect
+  estimates from the published macro table. Verified the headline values and intervals against
+  the saved Phase 8 and Phase 9 tables.
+- Reverified all 11,500 locked detector-batch records. Inspected all four rendered PDF pages.
+  Exercised the dashboard's default results, endpoint switch, buffer selector, downloads and V1
+  overview. The reporting ZIP contains the report, evidence tables, provenance and the pinned
+  environment specification. The full prediction archive is stored in the local checkout.
+- [V2 report](../report/BioMorph_V2_Research_Report.pdf) · [Frozen settings](../results/v2_report/config.json)
+  · [Locked manifest](../results/v2_report/manifest.json) · [README](../README.md)
+
+---
+
 ## 2026-12-08 · Phase 9 inference and development sensitivity completed
 
 - Ran the prespecified 2,000-replicate paired analysis on the verified Phase 8 archive. The single

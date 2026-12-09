@@ -17,6 +17,7 @@ from sklearn.decomposition import PCA
 
 APP_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(APP_DIR.parent / "src"))
+sys.path.insert(0, str(APP_DIR.parent))
 
 from flyodor import config as C  # noqa: E402
 from flyodor.data import counts_table, feature_matrix, load_all, validate  # noqa: E402
@@ -24,8 +25,10 @@ from flyodor.encoder import SparseKCEncoder, overlap  # noqa: E402
 from flyodor.preprocess import FrozenStandardizer  # noqa: E402
 from flyodor.protocol import make_split  # noqa: E402
 from flyodor.registry import FLY_FULL, SPECS  # noqa: E402
+from report.v2_evidence import (A4, KC, MAHA, ANALYSIS as V2_ANALYSIS, GASES as GAS_NAMES_V2,
+                                SENSITIVITY as V2_SENSITIVITY, SNAPSHOT, load_evidence)
 
-st.set_page_config(page_title="FlyNose · Mushroom-body familiarity", page_icon="🪰", layout="wide")
+st.set_page_config(page_title="BioMorph V2 · Electronic-nose novelty detection", page_icon="🪰", layout="wide")
 st.logo(str(APP_DIR / "assets" / "logo.svg"), size="large")
 
 # ======================================================================================
@@ -293,8 +296,6 @@ def macro_later(res: pd.DataFrame, metric: str) -> pd.DataFrame:
     return later.groupby(["detector", "heldout_name", "seed"])[metric].mean().reset_index()
 
 
-df = get_data()
-Z = get_standardized(df)
 BASELINE_CSV = C.RESULTS_DIR / "baseline_metrics.csv"
 BENCH_CSV = C.RESULTS_DIR / "benchmark_metrics.csv"
 TUNING_JSON = C.RESULTS_DIR / "tuning.json"
@@ -335,7 +336,7 @@ def page_home() -> None:
     links = "".join(f'<a href="{u}" target="_self">[&gt;] {t}</a>' for t, u in [
         ("Dataset & checks", "data"), ("Drift explorer", "drift"), ("Sample viewer", "samples"),
         ("Kenyon-cell encoder", "encoder"), ("Familiarity demo", "familiarity"),
-        ("Benchmark", "benchmark"), ("Ablations", "ablations"), ("Statistics", "statistics")])
+        ("V2 results", "./"), ("V1 benchmark", "benchmark"), ("V1 ablations", "ablations"), ("V1 statistics", "statistics")])
     quick = (f'<div class="fx-card dark"><div class="fx-h"><span class="fx-label">Quick access</span>'
              f'</div><div style="margin-top:auto" class="fx-links">{links}</div></div>')
 
@@ -1098,15 +1099,133 @@ def page_encoder() -> None:
 
 
 # ======================================================================================
+def page_v2() -> None:
+    try:
+        evidence = load_evidence()
+    except (OSError, ValueError, KeyError) as exc:
+        st.error(f"V2 reporting evidence could not be verified. {exc}")
+        return
+    run, summary = evidence["manifest"], evidence["summary"]
+    page_header("BioMorph V2 Results",
+                f"Electronic-nose novelty detection under sensor drift. Batch {run['fit_calibration_batch']} "
+                f"fit and calibration, cold start at Batch {run['first_update_batch']}, evaluation on "
+                f"batches {run['batches'][0]}–{run['batches'][-1]}.")
+    st.caption(f"{len(run['gases'])} held-out gases · {len(run['seed_list'])} seeds · "
+               f"{len(run['detectors'])} detectors · V1 previously examined these batches.")
+    locked, dev, files = st.tabs(["Locked evaluation", "Development sensitivity", "Data and downloads"])
+    with locked:
+        names = {A4: "Fly A4", MAHA: "Gated Mahalanobis", KC: "Gated KC-NN"}
+        row = evidence["intervals"][A4]
+        metrics = (("auroc", "A4 AUROC"), ("balanced_accuracy", "A4 balanced accuracy"),
+                   ("fpr", "A4 false-alarm rate"), ("tpr", "A4 novel detection"))
+        for col, (metric, label) in zip(st.columns(4), metrics):
+            style = ".3f" if metric == "auroc" else ".1%"
+            col.metric(label, format(float(row[metric]), style))
+            col.caption(f"95% CI {float(row[f'lo_{metric}']):{style}} to {float(row[f'hi_{metric}']):{style}}")
+        if not summary["supports_architectural_advantage"]:
+            st.markdown("**The five primary comparisons did not establish an A4 advantage.**")
+        st.subheader("Paired effects against gated baselines")
+        metric, _ = st.radio("Endpoint", metrics[:2], format_func=lambda x: x[1].removeprefix("A4 "),
+                             horizontal=True)
+        effects = pd.DataFrame(evidence["f1"])
+        columns = [f"{prefix}_{metric}" for prefix in ("d", "lo", "hi")]
+        estimate, low, high = columns
+        effects[columns] = effects[columns].astype(float)
+        scale = 1 if metric == "auroc" else 100
+        effects[columns] *= scale
+        effects["lower_error"] = effects[estimate] - effects[low]
+        effects["upper_error"] = effects[high] - effects[estimate]
+        fig = px.scatter(effects, x=estimate, y="model_b", error_x="upper_error", error_x_minus="lower_error",
+                         labels={"model_b": "Gated baseline", estimate: "A4 minus comparator (AUROC)" if scale == 1
+                                 else "A4 minus comparator (percentage points)"})
+        fig.update_traces(marker=dict(color=FLY_COLOR, size=10), error_x_color=FLY_COLOR)
+        fig.add_vline(x=0, line_dash="dash", line_color=GREY)
+        fig.update_yaxes(autorange="reversed")
+        show(fig, 300)
+        st.caption(f"Percentile 95% intervals from {summary['replicates']:,} paired bootstrap draws. "
+                   "The protocol also applies joint Holm tests and detection checks.")
+        shown = effects[["model_b", estimate, low, high, "p_joint_either_direction_holm"]].copy()
+        shown["p_joint_either_direction_holm"] = shown["p_joint_either_direction_holm"].astype(float)
+        st.dataframe(shown.rename(columns={"model_b": "Comparator", estimate: "Difference", low: "95% lower",
+                                           high: "95% upper", "p_joint_either_direction_holm": "Joint Holm p"})
+                     .round(4), hide_index=True)
+        st.subheader("Detection across gases and batches")
+        selected = st.multiselect("Detectors", list(run["detectors"]), default=list(names),
+                                  format_func=lambda n: names.get(n, n))
+        if selected:
+            gas = pd.DataFrame(evidence["gas"])
+            batch = pd.DataFrame(evidence["batch"])
+            gas = gas[gas.detector.isin(selected)].assign(gas=lambda q: q.heldout_gas.astype(int).map(GAS_NAMES_V2))
+            batch = batch[batch.detector.isin(selected)].assign(batch=lambda q: q.batch.astype(int)).sort_values("batch")
+            for table in (gas, batch):
+                table[["tpr", "fpr"]] = table[["tpr", "fpr"]].astype(float)
+                table["detector"] = table["detector"].map(lambda n: names.get(n, n))
+            left, right = st.columns(2)
+            with left:
+                fig = px.bar(gas, x="gas", y="tpr", color="detector", barmode="group",
+                             labels={"gas": "Held-out gas", "tpr": "Novel-gas detection"})
+                fig.update_yaxes(tickformat=".0%", range=[0, 1])
+                show(fig, 325)
+            with right:
+                fig = px.line(batch, x="batch", y="fpr", color="detector", markers=True,
+                              labels={"batch": "Evaluation batch", "fpr": "False-alarm rate"})
+                fig.update_yaxes(tickformat=".0%", range=[0, 1])
+                fig.update_xaxes(dtick=1)
+                show(fig, 325)
+    with dev:
+        st.caption("Exploratory development replay on batches 2–5 with seeds 0 and 1. These batches informed Phase 7 tuning.")
+        table = pd.DataFrame(evidence["dev"])
+        table[["auroc", "balanced_accuracy", "logical_bytes", "override_capacity", "accept_fraction"]] = (
+            table[["auroc", "balanced_accuracy", "logical_bytes", "override_capacity", "accept_fraction"]]
+            .apply(pd.to_numeric, errors="coerce"))
+        st.subheader("Buffer capacity and balanced accuracy")
+        buffers = table[table["arm"] == "buffer"].sort_values("override_capacity")
+        model = st.selectbox("Buffered detector", buffers["detector"].unique())
+        shown = buffers[buffers["detector"] == model].copy()
+        shown["logical_kb"] = shown["logical_bytes"] / 1000
+        fig = px.scatter(shown, x="logical_kb", y="balanced_accuracy", hover_data=["override_capacity", "auroc"],
+                         labels={"logical_kb": "Logical model state (kB)", "balanced_accuracy": "Balanced accuracy",
+                                 "override_capacity": "Online capacity (samples)"})
+        fig.update_yaxes(tickformat=".0%")
+        show(fig, 330)
+        st.subheader("A4 under different update rules")
+        quota = table[(table.detector == A4) & (table.arm != "buffer")].copy()
+        quota["arm"] = quota["arm"].map({"frozen": "Frozen gate", "capped_gate": "Gate with 10% cap",
+                                        "equal_quota": "Equal 10% rank quota"})
+        quota["balanced_accuracy"] *= 100
+        quota["accept_fraction"] *= 100
+        st.dataframe(quota[["arm", "auroc", "balanced_accuracy", "accept_fraction"]].rename(columns={
+            "arm": "Update rule", "auroc": "AUROC", "balanced_accuracy": "Balanced accuracy (%)",
+            "accept_fraction": "Admitted (%)"}).round(3), hide_index=True)
+    with files:
+        st.write(f"Frozen configuration **{run['config_hash']}**")
+        st.write(f"Benchmark commit **{run['git_commit'][:8]}**")
+        for label, path, mime in [
+            ("Frozen configuration", SNAPSHOT / "config.json", "application/json"),
+            ("Locked run manifest", SNAPSHOT / "manifest.json", "application/json"),
+            ("Detector estimates and confidence intervals", V2_ANALYSIS / "detectors.csv", "text/csv"),
+            ("All paired contrasts", V2_ANALYSIS / "contrasts.csv", "text/csv"),
+            ("Development sensitivity table", V2_SENSITIVITY / "macro.csv", "text/csv"),
+            ("Research report PDF", APP_DIR.parent / "report/BioMorph_V2_Research_Report.pdf", "application/pdf"),
+        ]:
+            if path.is_file():
+                st.download_button(label, data=path.read_bytes(), file_name=path.name, mime=mime, key=str(path))
+    footer()
+
+
 nav = st.navigation([
-    st.Page(page_home, title="Overview", default=True),
+    st.Page(page_v2, title="V2 Results", default=True),
+    st.Page(page_home, title="V1 Overview", url_path="v1-overview"),
     st.Page(page_data, title="Dataset", url_path="data"),
     st.Page(page_drift, title="Drift", url_path="drift"),
     st.Page(page_sample, title="Samples", url_path="samples"),
     st.Page(page_encoder, title="Encoder", url_path="encoder"),
-    st.Page(page_familiarity, title="Familiarity", url_path="familiarity"),
-    st.Page(page_benchmark, title="Benchmark", url_path="benchmark"),
-    st.Page(page_ablations, title="Ablations", url_path="ablations"),
-    st.Page(page_stats, title="Statistics", url_path="statistics"),
+    st.Page(page_familiarity, title="V1 Familiarity", url_path="familiarity"),
+    st.Page(page_benchmark, title="V1 Benchmark", url_path="benchmark"),
+    st.Page(page_ablations, title="V1 Ablations", url_path="ablations"),
+    st.Page(page_stats, title="V1 Statistics", url_path="statistics"),
 ], position="top")
+if nav.title != "V2 Results":
+    df = get_data()
+    Z = get_standardized(df)
 nav.run()
