@@ -1,0 +1,43 @@
+{
+  "source_manifest_sha256": "5856897944d73b3ffbf5ace191fb11ebf3810051f9cab8048e5c189a5bf3de2a",
+  "config_hash": "0bed28c343b65f88",
+  "samples_sha256": "4c2694c2b576f50e38ee06474d248410ba16365a3d3a4a4028a532154d0e5ea7",
+  "data_sha256": "de59f363bf611197e2c2aa98b0db52612d26961b1e23e16217c6facc275d5277",
+  "detector": "Fly A4 gated + recovery",
+  "withheld_id": 3,
+  "withheld_gas": "Ammonia",
+  "seed": 0,
+  "batch": 7,
+  "cases": [
+    {
+      "row_id": 8333,
+      "row_in_batch": 2400,
+      "gas_id": 5,
+      "gas": "Acetone",
+      "score": 0.21853021971890269,
+      "threshold": 0.535620981031723,
+      "actual_unfamiliar": false,
+      "predicted_unfamiliar": false
+    },
+    {
+      "row_id": 7536,
+      "row_in_batch": 1603,
+      "gas_id": 3,
+      "gas": "Ammonia",
+      "score": 0.6105690283389558,
+      "threshold": 0.535620981031723,
+      "actual_unfamiliar": true,
+      "predicted_unfamiliar": true
+    },
+    {
+      "row_id": 7699,
+      "row_in_batch": 1766,
+      "gas_id": 3,
+      "gas": "Ammonia",
+      "score": 0.24497177476572657,
+      "threshold": 0.535620981031723,
+      "actual_unfamiliar": true,
+      "predicted_unfamiliar": false
+    }
+  ]
+}

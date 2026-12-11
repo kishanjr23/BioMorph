@@ -36,7 +36,9 @@ $env:PYTHONDONTWRITEBYTECODE = '1'
 & $BioMorphPython -B -m streamlit run app\streamlit_app.py
 ```
 
-The default dashboard shows V2 locked results and development sensitivity. The V1 benchmark, ablations, statistics, and original demo remain available in the navigation.
+The dashboard opens on the presentation view. Switch between three archived A4 predictions and reveal the actual gas, then show the locked benchmark and the development storage comparison. The presentation runs offline from the small reporting snapshot. Open **Evaluation details and downloads** for the full V2 results, report, and V1 archive.
+
+To check the presentation examples against the full local benchmark archive, run `& $BioMorphPython -B -m app.presentation_cases --check`.
 
 ## Reproduce the reporting checks
 

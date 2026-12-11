@@ -1,8 +1,4 @@
-"""FlyNose dashboard: project overview + real-data exploration, baselines and KC encoder.
-
-Run:  .venv\\Scripts\\streamlit run app\\streamlit_app.py
-Every number shown here is computed live from the recorded dataset or saved result files.
-"""
+"""BioMorph presentation, verified V2 results, and historical exploration pages."""
 import json
 import sys
 from pathlib import Path
@@ -19,6 +15,7 @@ APP_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(APP_DIR.parent / "src"))
 sys.path.insert(0, str(APP_DIR.parent))
 
+from app.presentation import render_presentation  # noqa: E402
 from flyodor import config as C  # noqa: E402
 from flyodor.data import counts_table, feature_matrix, load_all, validate  # noqa: E402
 from flyodor.encoder import SparseKCEncoder, overlap  # noqa: E402
@@ -29,7 +26,6 @@ from report.v2_evidence import (A4, KC, MAHA, ANALYSIS as V2_ANALYSIS, GASES as 
                                 SENSITIVITY as V2_SENSITIVITY, SNAPSHOT, load_evidence)
 
 st.set_page_config(page_title="BioMorph V2 · Electronic-nose novelty detection", page_icon="🪰", layout="wide")
-st.logo(str(APP_DIR / "assets" / "logo.svg"), size="large")
 
 # ======================================================================================
 # Design tokens (sage / forest clinical-dashboard palette)
@@ -70,7 +66,6 @@ pio.templates.default = "plotly_white+flynose"
 
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter+Tight:wght@300;400;500;600&display=swap');
 :root{--bg:#EEF0E6;--card:#F6F7F0;--line:#CDD2BF;--ink:#1C2412;--muted:#6B7358;--forest:#2F3D1C;
   --olive:#7C8F4E;--sage:#B5C98A;--lime:#DCE6C0;--mono:"JetBrains Mono",ui-monospace,monospace;
   --sans:"Inter Tight",Inter,sans-serif}
@@ -172,7 +167,6 @@ h1,h2,h3{letter-spacing:-.03em !important}
 }
 </style>
 """
-st.html(CSS)
 
 
 # ======================================================================================
@@ -1173,7 +1167,7 @@ def page_v2() -> None:
                 fig.update_xaxes(dtick=1)
                 show(fig, 325)
     with dev:
-        st.caption("Exploratory development replay on batches 2–5 with seeds 0 and 1. These batches informed Phase 7 tuning.")
+        st.caption("Exploratory development replay on batches 2–5 with seeds 0 and 1. These batches informed model selection.")
         table = pd.DataFrame(evidence["dev"])
         table[["auroc", "balanced_accuracy", "logical_bytes", "override_capacity", "accept_fraction"]] = (
             table[["auroc", "balanced_accuracy", "logical_bytes", "override_capacity", "accept_fraction"]]
@@ -1213,9 +1207,17 @@ def page_v2() -> None:
     footer()
 
 
+def page_presentation() -> None:
+    render_presentation(results_page, archive_page)
+
+
+presentation_page = st.Page(page_presentation, title="Presentation", default=True)
+results_page = st.Page(page_v2, title="V2 Results", url_path="v2-results")
+archive_page = st.Page(page_home, title="V1 Overview", url_path="v1-overview")
 nav = st.navigation([
-    st.Page(page_v2, title="V2 Results", default=True),
-    st.Page(page_home, title="V1 Overview", url_path="v1-overview"),
+    presentation_page,
+    results_page,
+    archive_page,
     st.Page(page_data, title="Dataset", url_path="data"),
     st.Page(page_drift, title="Drift", url_path="drift"),
     st.Page(page_sample, title="Samples", url_path="samples"),
@@ -1224,8 +1226,14 @@ nav = st.navigation([
     st.Page(page_benchmark, title="V1 Benchmark", url_path="benchmark"),
     st.Page(page_ablations, title="V1 Ablations", url_path="ablations"),
     st.Page(page_stats, title="V1 Statistics", url_path="statistics"),
-], position="top")
-if nav.title != "V2 Results":
-    df = get_data()
-    Z = get_standardized(df)
+], position="hidden")
+if nav.title != presentation_page.title:
+    st.logo(str(APP_DIR / "assets" / "logo.svg"), size="large")
+    st.html(CSS)
+    st.page_link(presentation_page, label="Back to presentation")
+    if nav.title != results_page.title:
+        df = get_data()
+        Z = get_standardized(df)
+        if nav.title != archive_page.title:
+            st.page_link(archive_page, label="V1 project archive")
 nav.run()
